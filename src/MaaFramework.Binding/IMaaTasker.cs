@@ -136,8 +136,8 @@ public interface IMaaTasker : IMaaCommon, IMaaOption<TaskerOption>, IMaaDisposab
     /// <param name="hit">A value indicating whether the recognition hits.</param>
     /// <param name="hitBox">The hit box.</param>
     /// <param name="detailJson">The recognition detail.</param>
-    /// <param name="raw">The raw image on the recognition completing.<para>Only valid in debug mode.</para></param>
-    /// <param name="draws">The draw images on the recognition completed.<para>Only valid in debug mode.</para></param>
+    /// <param name="raw">The raw image on the recognition completing.<para>Available when enabled and retained by the image cache.</para></param>
+    /// <param name="draws">The draw images on the recognition completed.<para>Available when enabled and retained by the image cache.</para></param>
     /// <returns><see langword="true"/> if query was successful; otherwise, <see langword="false"/>.</returns>
     bool GetRecognitionDetail<T>(MaaRecoId recognitionId, out string nodeName, out string algorithm, out bool hit, IMaaRectBuffer? hitBox, out string detailJson, IMaaImageBuffer? raw, IMaaListBuffer<T>? draws)
         where T : IMaaImageBuffer;
@@ -199,4 +199,7 @@ public interface IMaaTasker : IMaaCommon, IMaaOption<TaskerOption>, IMaaDisposab
     /// <param name="latestId">The latest node id.</param>
     /// <returns><see langword="true"/> if query was successful; otherwise, <see langword="false"/>.</returns>
     bool GetLatestNode(string nodeName, out MaaNodeId latestId);
+
+    /// <summary>Gets the current retention status of a recognition result (available, not_captured, disabled, budget_exceeded or evicted).</summary>
+    bool GetRecognitionImageStatus(MaaRecoId recognitionId, [MaybeNullWhen(false)] out string status) => throw new NotSupportedException();
 }

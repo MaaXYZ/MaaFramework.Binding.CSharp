@@ -139,4 +139,8 @@ public static partial class MaaResource
     [LibraryImport("MaaFramework", StringMarshalling = StringMarshalling.Utf8)]
     [return: MarshalAs(UnmanagedType.U1)]
     public static partial bool MaaResourceGetDefaultActionParam(MaaResourceHandle res, string actionType, MaaStringBufferHandle buffer);
+
+    [LibraryImport("MaaFramework", StringMarshalling = StringMarshalling.Utf8)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    public static partial bool MaaResourceGetLoadDetail(MaaResourceHandle handle, MaaResId resourceId, MaaStringBufferHandle buffer);
 }

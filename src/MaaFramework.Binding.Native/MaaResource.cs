@@ -342,6 +342,7 @@ public class MaaResource : MaaCommon, IMaaResource<MaaResourceHandle>, IMaaPost
             (int vvvv, ResourceOption.InferenceDevice
                     or ResourceOption.InferenceExecutionProvider) => vvvv.ToMaaOptionValue(),
 
+            (string json, ResourceOption.WeChatOCR) => json.ToMaaOptionValue(),
             (InferenceDevice v, ResourceOption.InferenceDevice) => ((int)v).ToMaaOptionValue(),
             (InferenceCoreMLFlags v, ResourceOption.InferenceDevice) => ((int)v).ToMaaOptionValue(),
             (InferenceExecutionProvider v, ResourceOption.InferenceExecutionProvider) => ((int)v).ToMaaOptionValue(),
@@ -419,4 +420,8 @@ public class MaaResource : MaaCommon, IMaaResource<MaaResourceHandle>, IMaaPost
     public bool GetDefaultActionParam(string type, [MaybeNullWhen(false)][StringSyntax("Json")] out string param)
         => MaaStringBuffer.TryGetValue(out param, buffer
             => MaaResourceGetDefaultActionParam(Handle, type, buffer));
+
+    /// <inheritdoc/>
+    public bool GetLoadDetail(long resourceId, [MaybeNullWhen(false)][StringSyntax("Json")] out string detail)
+        => MaaStringBuffer.TryGetValue(out detail, buffer => MaaResourceGetLoadDetail(Handle, resourceId, buffer));
 }

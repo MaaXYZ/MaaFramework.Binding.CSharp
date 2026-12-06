@@ -140,9 +140,41 @@ public static class MaaOptionExtensions
     public static bool SetInference_UseCoreML(this IMaaOption<ResourceOption>? opt, InferenceCoreMLFlags coreMLFlags = InferenceCoreMLFlags.Auto)
         => opt.SetOption_Inference(InferenceExecutionProvider.CoreML, coreMLFlags);
 
+    /// <inheritdoc cref="SetInference_UseDirectML(IMaaOption{ResourceOption}?, int)"/>
+    public static bool SetInference_UseWebGPU(this IMaaOption<ResourceOption>? opt, int deviceId = (int)InferenceDevice.Auto)
+        => opt.SetOption_Inference(InferenceExecutionProvider.WebGPU, deviceId);
+
+    /// <summary>Uses NCNN CPU inference on Android builds that include NCNN.</summary>
+    public static bool SetInference_UseNCNN(this IMaaOption<ResourceOption>? opt)
+        => opt.SetOption_Inference(InferenceExecutionProvider.NCNN, InferenceDevice.CPU);
+
     // not implemented
     // public static bool SetInference_UseCuda(this IMaaOption<ResourceOption>? opt, InferenceDevice device)
     //     => opt.SetOption_Inference(InferenceExecutionProvider.CUDA, InferenceDevice.Auto);
     // public static bool SetInference_UseCuda(this IMaaOption<ResourceOption>? opt, int nvidiaGpuId)
     //     => opt.SetOption_Inference(InferenceExecutionProvider.CUDA, nvidiaGpuId);
+
+    /// <inheritdoc cref="GlobalOption.RecoImageRaw"/>
+    public static bool SetOption_RecoImageRaw(this IMaaOption<GlobalOption>? opt, bool value)
+        => opt?.SetOption(GlobalOption.RecoImageRaw, value) ?? throw new ArgumentNullException(nameof(opt));
+
+    /// <inheritdoc cref="GlobalOption.RecoImageDraws"/>
+    public static bool SetOption_RecoImageDraws(this IMaaOption<GlobalOption>? opt, bool value)
+        => opt?.SetOption(GlobalOption.RecoImageDraws, value) ?? throw new ArgumentNullException(nameof(opt));
+
+    /// <inheritdoc cref="GlobalOption.RecoImageCacheBytes"/>
+    public static bool SetOption_RecoImageCacheBytes(this IMaaOption<GlobalOption>? opt, nuint value)
+        => opt?.SetOption(GlobalOption.RecoImageCacheBytes, value) ?? throw new ArgumentNullException(nameof(opt));
+
+    /// <inheritdoc cref="GlobalOption.CaptureConfig"/>
+    public static bool SetOption_CaptureConfig(this IMaaOption<GlobalOption>? opt, bool value)
+        => opt?.SetOption(GlobalOption.CaptureConfig, value) ?? throw new ArgumentNullException(nameof(opt));
+
+    /// <inheritdoc cref="ResourceOption.WeChatOCR"/>
+    public static bool SetOption_WeChatOCR(this IMaaOption<ResourceOption>? opt, string value)
+        => opt?.SetOption(ResourceOption.WeChatOCR, value) ?? throw new ArgumentNullException(nameof(opt));
+
+    /// <inheritdoc cref="ControllerOption.ScreenshotTargetExpand"/>
+    public static bool SetOption_ScreenshotTargetExpand(this IMaaOption<ControllerOption>? opt, int width, int height)
+        => opt?.SetOption(ControllerOption.ScreenshotTargetExpand, new[] { width, height }) ?? throw new ArgumentNullException(nameof(opt));
 }

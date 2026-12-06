@@ -289,4 +289,19 @@ public static partial class MaaController
     [Obsolete]
     [LibraryImport("MaaFramework", StringMarshalling = StringMarshalling.Utf8)]
     public static partial MaaCtrlId MaaControllerPostPressKey(MaaControllerHandle ctrl, int keycode);
+
+    [LibraryImport("MaaFramework", StringMarshalling = StringMarshalling.Utf8)]
+    public static partial MaaControllerHandle MaaCustomControllerCreateV2(MaaCustomControllerCallbacksHandle callbacks, nint controllerArg, uint abiVersion, MaaSize structSize);
+
+    [LibraryImport("MaaFramework", StringMarshalling = StringMarshalling.Utf8)]
+    public static partial MaaControllerHandle MaaCustomControllerCreateFromLibrary(string libraryPath, string configJson);
+
+    [LibraryImport("MaaFramework", StringMarshalling = StringMarshalling.Utf8)]
+    public static partial MaaControllerHandle MaaIOSControllerCreate(string udid, IosScreencapMethods screencapMethods, IosConnectionMethod connectionMethod, string configJson);
+
+    [LibraryImport("MaaFramework", StringMarshalling = StringMarshalling.Utf8)]
+    public static partial MaaControllerHandle MaaLinuxControllerCreate(string configJson);
+
+    [LibraryImport("MaaFramework", StringMarshalling = StringMarshalling.Utf8)]
+    public static partial MaaControllerHandle MaaKWinControllerCreate(string deviceNode, int screenWidth, int screenHeight, [MarshalAs(UnmanagedType.U1)] bool useWin32VirtualKeyCodes);
 }

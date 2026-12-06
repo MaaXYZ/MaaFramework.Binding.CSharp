@@ -71,5 +71,8 @@ public enum ControllerOption : System.Int32
     ///     <para>value: int32_t array of virtual key codes; val_size: sizeof(int32_t) * count</para>
     /// </remarks>
     BackgroundManagedKeys = 7,
+
+    /// <summary>Scale uniformly until both reference dimensions are covered.</summary>
+    ScreenshotTargetExpand = 8,
 }
 

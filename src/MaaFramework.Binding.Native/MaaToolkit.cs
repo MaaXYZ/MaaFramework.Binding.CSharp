@@ -130,4 +130,62 @@ public class MaaToolkit : IMaaToolkit
         public bool RevealPermissionSettings(MacOSPermission permission)
             => MaaToolkitMacOSRevealPermissionSettings((MaaMacOSPermission)permission);
     }
+
+    /// <inheritdoc/>
+    public IMaaToolkitIosDevice IosDevice { get; } = new IosDeviceClass();
+
+    private sealed class IosDeviceClass : IMaaToolkitIosDevice
+    {
+        public bool Find(out IReadOnlyList<IosDeviceInfo> devices, out string warnings, IosConnectionMethod connectionMethod = IosConnectionMethod.Auto,
+            [StringSyntax("Json")] string optionsJson = "{}", CancellationToken cancellationToken = default)
+        {
+            var list = MaaToolkitIOSDeviceListCreate();
+            MaaInteroperationException.ThrowIf(list == 0);
+            try
+            {
+                MaaToolkitIOSDeviceCancelCallback? cancel = cancellationToken.CanBeCanceled ? _ => cancellationToken.IsCancellationRequested : null;
+                var success = MaaToolkitIOSDeviceFindWithOptions(connectionMethod, optionsJson, cancel, 0, list);
+                warnings = MaaToolkitIOSDeviceListGetWarnings(list);
+                var snapshot = new IosDeviceInfo[checked((int)MaaToolkitIOSDeviceListSize(list))];
+                for (var i = 0; i < snapshot.Length; ++i)
+                {
+                    var device = MaaToolkitIOSDeviceListAt(list, (MaaSize)i);
+                    snapshot[i] = new IosDeviceInfo(MaaToolkitIOSDeviceGetName(device), MaaToolkitIOSDeviceGetUdid(device),
+                        MaaToolkitIOSDeviceGetState(device), MaaToolkitIOSDeviceGetConnections(device), MaaToolkitIOSDeviceGetScreencapMethods(device));
+                }
+                devices = snapshot;
+                return success;
+            }
+            finally
+            {
+                MaaToolkitIOSDeviceListDestroy(list);
+            }
+        }
+    }
+
+    /// <inheritdoc/>
+    public IReadOnlyList<GamescopeInstanceInfo> FindGamescopeInstances()
+    {
+        var list = MaaToolkitGamescopeInstanceListCreate();
+        MaaInteroperationException.ThrowIf(list == 0);
+        try
+        {
+            _ = MaaToolkitGamescopeInstanceFindAll(list).ThrowIfFalse();
+            var snapshot = new GamescopeInstanceInfo[checked((int)MaaToolkitGamescopeInstanceListSize(list))];
+            for (var i = 0; i < snapshot.Length; ++i)
+            {
+                var instance = MaaToolkitGamescopeInstanceListAt(list, (MaaSize)i);
+                snapshot[i] = new GamescopeInstanceInfo(MaaToolkitGamescopeInstanceGetDisplayNo(instance),
+                    MaaToolkitGamescopeInstanceGetPipeWireNodeId(instance), MaaToolkitGamescopeInstanceGetEisSocketPath(instance));
+            }
+            return snapshot;
+        }
+        finally
+        {
+            MaaToolkitGamescopeInstanceListDestroy(list);
+        }
+    }
+
+    /// <inheritdoc/>
+    public IMaaPortalHelper CreatePortalHelper() => new MaaPortalHelper();
 }

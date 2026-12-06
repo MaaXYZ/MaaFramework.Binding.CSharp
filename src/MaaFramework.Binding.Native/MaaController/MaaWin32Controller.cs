@@ -32,7 +32,6 @@ public class MaaWin32Controller : MaaController
     public MaaWin32Controller(DesktopWindowInfo info, LinkOption link = LinkOption.Start, CheckStatusOption check = CheckStatusOption.ThrowIfNotSucceeded)
     {
         ArgumentNullException.ThrowIfNull(info);
-        if (info.Handle == nint.Zero) throw new ArgumentException("Value cannot be zero.", "info.Handle");
 
         var handle = MaaWin32ControllerCreate(info.Handle, (MaaWin32ScreencapMethod)info.ScreencapMethods, (MaaWin32InputMethod)info.MouseMethod, (MaaWin32InputMethod)info.KeyboardMethod);
         _ = MaaControllerAddSink(handle, MaaEventCallback, (nint)MaaHandleType.Controller);
@@ -44,7 +43,7 @@ public class MaaWin32Controller : MaaController
             LinkStartOnConstructed(check, info);
     }
 
-    /// <param name="hWnd">The handle to a win32 window.</param>
+    /// <param name="hWnd">The window handle, or zero to use the desktop and optionally bind a window later.</param>
     /// <param name="screencapMethods">The screencap methods.</param>
     /// <param name="mouseMethod">The mouse method.</param>
     /// <param name="keyboardMethod">The keyboard method.</param>

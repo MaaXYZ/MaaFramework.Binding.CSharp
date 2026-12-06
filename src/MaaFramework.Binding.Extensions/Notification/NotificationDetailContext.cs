@@ -6,6 +6,8 @@ namespace MaaFramework.Binding.Notification;
 [JsonSerializable(typeof(ResourceLoadingDetail))]
 [JsonSerializable(typeof(ControllerActionDetail))]
 [JsonSerializable(typeof(TaskerTaskDetail))]
+[JsonSerializable(typeof(NodeTransitionDetail))]
+[JsonSerializable(typeof(ContextTaskDetail))]
 [JsonSerializable(typeof(PipelineNodeDetail))]
 [JsonSerializable(typeof(RecognitionNodeDetail))]
 [JsonSerializable(typeof(ActionNodeDetail))]

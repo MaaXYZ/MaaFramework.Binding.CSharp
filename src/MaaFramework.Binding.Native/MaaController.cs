@@ -40,6 +40,29 @@ public class MaaController : MaaCommon, IMaaController<MaaControllerHandle>, IMa
     {
     }
 
+    internal MaaController(MaaControllerHandle handle, LinkOption link, CheckStatusOption check, string target)
+    {
+        try
+        {
+            InitializeController(handle, link, check, target);
+        }
+        catch
+        {
+            Dispose();
+            throw;
+        }
+    }
+
+    internal void InitializeController(MaaControllerHandle handle, LinkOption link, CheckStatusOption check, string target)
+    {
+        MaaInteroperationException.ThrowIf(handle == 0, $"Failed to create controller for '{target}'.");
+        SetHandle(handle, needReleased: true);
+        var sinkId = MaaControllerAddSink(handle, MaaEventCallback, (nint)MaaHandleType.Controller);
+        MaaInteroperationException.ThrowIf(sinkId == MaaDef.MaaInvalidId, "Failed to register the controller notification sink.");
+        if (link == LinkOption.Start)
+            LinkStartOnConstructed(check, target);
+    }
+
     /// <summary>
     ///     Connects the address specified by the constructor on constructed.
     /// </summary>
@@ -86,7 +109,7 @@ public class MaaController : MaaCommon, IMaaController<MaaControllerHandle>, IMa
             (bool vvv, ControllerOption.ScreenshotUseRawSize
                     or ControllerOption.MouseLockFollow) => vvv.ToMaaOptionValue(),
 
-            (IEnumerable<int> ints, ControllerOption.BackgroundManagedKeys) => ints.ToMaaOptionValue(),
+            (IEnumerable<int> ints, ControllerOption.BackgroundManagedKeys or ControllerOption.ScreenshotTargetExpand) => ints.ToMaaOptionValue(),
 
             _ => throw new NotSupportedException($"'{nameof(ControllerOption)}.{opt}' or type '{typeof(T)}' is not supported."),
         };

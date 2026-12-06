@@ -1,4 +1,5 @@
-﻿using MaaFramework.Binding.Interop.Native;
+﻿using MaaFramework.Binding.Buffers;
+using MaaFramework.Binding.Interop.Native;
 using static MaaFramework.Binding.Interop.Native.MaaGlobal;
 
 namespace MaaFramework.Binding;
@@ -32,11 +33,14 @@ public class MaaGlobal : IMaaGlobal
         {
             (int vvvv, GlobalOption.StdoutLevel
                     or GlobalOption.DrawQuality) => vvvv.ToMaaOptionValue(),
-            (nuint vvv, GlobalOption.RecoImageCacheLimit) => vvv.ToMaaOptionValue(),
+            (nuint vvv, GlobalOption.RecoImageCacheLimit or GlobalOption.RecoImageCacheBytes) => vvv.ToMaaOptionValue(),
             (string v, GlobalOption.LogDir) => v.ToMaaOptionValue(),
             (bool vvv, GlobalOption.SaveDraw
                     or GlobalOption.DebugMode
-                    or GlobalOption.SaveOnError) => vvv.ToMaaOptionValue(),
+                    or GlobalOption.SaveOnError
+                    or GlobalOption.RecoImageRaw
+                    or GlobalOption.RecoImageDraws
+                    or GlobalOption.CaptureConfig) => vvv.ToMaaOptionValue(),
 
             (LoggingLevel v, GlobalOption.StdoutLevel) => ((int)v).ToMaaOptionValue(),
 
@@ -52,4 +56,20 @@ public class MaaGlobal : IMaaGlobal
     /// </remarks>
     public bool LoadPlugin(string libraryPath)
         => MaaGlobalLoadPlugin(libraryPath);
+
+    /// <inheritdoc/>
+    public IList<string> PluginList
+    {
+        get
+        {
+            _ = MaaStringListBuffer.TryGetList(out var list, MaaGlobalGetPluginList).ThrowIfFalse();
+            return list!;
+        }
+    }
+
+    /// <inheritdoc/>
+    public bool FlushPlugins() => MaaGlobalFlushPlugins();
+
+    /// <inheritdoc/>
+    public bool ShutdownPlugins() => MaaGlobalShutdownPlugins();
 }

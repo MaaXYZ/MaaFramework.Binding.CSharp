@@ -67,11 +67,15 @@ public static class MaaJobStatusExtensions
     public static bool IsFailed(this MaaJobStatus current)
         => current is MaaJobStatus.Failed;
 
+    /// <summary>Indicates whether a stop request cancelled this job.</summary>
+    public static bool IsCancelled(this MaaJobStatus current)
+        => current is MaaJobStatus.Cancelled;
+
     /// <summary>
-    ///     Gets a value indicates whether current job status is succeeded or failed.
+    ///     Indicates whether the job has reached a terminal status.
     /// </summary>
     /// <param name="current">The current job status.</param>
-    /// <returns><see langword="true"/> if <paramref name="current"/> is succeeded or failed; otherwise, <see langword="false"/>.</returns>
+    /// <returns><see langword="true"/> if <paramref name="current"/> has reached a terminal status; otherwise, <see langword="false"/>.</returns>
     public static bool IsDone(this MaaJobStatus current)
-        => current is MaaJobStatus.Succeeded or MaaJobStatus.Failed;
+        => current is MaaJobStatus.Succeeded or MaaJobStatus.Failed or MaaJobStatus.Cancelled;
 }

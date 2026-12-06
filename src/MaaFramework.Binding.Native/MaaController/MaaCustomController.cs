@@ -7,7 +7,7 @@ using static MaaFramework.Binding.Interop.Native.MaaController;
 namespace MaaFramework.Binding;
 
 /// <summary>
-///     A wrapper class providing a reference implementation for <see cref="MaaCustomControllerCreate"/>.
+///     A wrapper class providing a reference implementation for <see cref="MaaCustomControllerCreateV2"/>.
 /// </summary>
 [DebuggerDisplay("{DebuggerDisplay,nq}")]
 public class MaaCustomController : MaaController
@@ -19,6 +19,7 @@ public class MaaCustomController : MaaController
         : $"{GetType().Name} {{ {nameof(_api.Name)} = {_api.Name} }}";
 
     private readonly IMaaCustomController _api;
+    private int _released;
 
     /// <summary>
     ///     Creates a <see cref="MaaCustomController"/> instance.
@@ -27,7 +28,7 @@ public class MaaCustomController : MaaController
     /// <param name="link">Executes <see cref="IMaaController.LinkStart"/> if <see cref="LinkOption.Start"/>; otherwise, not link.</param>
     /// <param name="check">Checks LinkStart().Wait() status if <see cref="CheckStatusOption.ThrowIfNotSucceeded"/>; otherwise, not check.</param>
     /// <remarks>
-    ///     Wrapper of <see cref="MaaCustomControllerCreate"/>.
+    ///     Wrapper of <see cref="MaaCustomControllerCreateV2"/>.
     /// </remarks>
     /// <exception cref="ArgumentException"/>
     /// <exception cref="MaaJobStatusException"/>
@@ -36,19 +37,36 @@ public class MaaCustomController : MaaController
         ArgumentNullException.ThrowIfNull(api);
 
         _api = api;
-        var handle = MaaCustomControllerCreate(_api, nint.Zero);
-        _ = MaaControllerAddSink(handle, MaaEventCallback, (nint)MaaHandleType.Controller);
-        SetHandle(handle, needReleased: true);
-
-        if (link == LinkOption.Start)
-            LinkStartOnConstructed(check, "", api.Name);
+        var table = new MaaCustomControllerMarshaller.ManagedToUnmanagedIn();
+        table.FromManaged(_api);
+        var callbacks = table.ToUnmanaged();
+        try
+        {
+            var name = api.Name;
+            var handle = MaaCustomControllerCreateV2(callbacks, nint.Zero, MaaCustomControllerMarshaller.AbiVersion, MaaCustomControllerMarshaller.TableSize);
+            InitializeController(handle, link, check, name);
+        }
+        catch
+        {
+            Dispose();
+            throw;
+        }
     }
 
     /// <inheritdoc/>
     protected override void Dispose(bool disposing)
     {
-        base.Dispose(disposing);
-        MaaCustomControllerMarshaller.Free(_api); // disposing 无关
-        _api.Dispose();
+        if (Interlocked.Exchange(ref _released, 1) != 0)
+            return;
+
+        try
+        {
+            base.Dispose(disposing);
+        }
+        finally
+        {
+            if (MaaCustomControllerMarshaller.ManagedToUnmanagedIn.Release(_api))
+                _api.Dispose();
+        }
     }
 }

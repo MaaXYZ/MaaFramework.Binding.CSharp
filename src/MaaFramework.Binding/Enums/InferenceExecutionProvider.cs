@@ -17,7 +17,14 @@ public enum InferenceExecutionProvider : System.Int32
     Auto = 0,
     CPU = 1,
     DirectML = 2,
+    /// <summary>Legacy CoreML provider. Current MaaDeps packages use WebGPU on macOS.</summary>
     CoreML = 3,
     CUDA = 4,
+
+    /// <summary>Use the WebGPU execution provider.</summary>
+    WebGPU = 5,
+
+    /// <summary>Use the NCNN execution provider.</summary>
+    NCNN = 6,
 }
 

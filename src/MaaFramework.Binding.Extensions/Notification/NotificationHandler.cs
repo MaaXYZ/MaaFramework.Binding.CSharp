@@ -19,6 +19,9 @@ public static class NotificationHandlerExtensions
 {
     private static NotificationType ToNotificationType(this MaaCallbackEventArgs e) => e.Message switch
     {
+        MaaMsg.Tasker.Task.Succeeded or MaaMsg.Tasker.Task.Failed when IsCancelledTask(e.Details)
+            => NotificationType.Cancelled,
+
         MaaMsg.Resource.Loading.Starting
             or MaaMsg.Controller.Action.Starting
             or MaaMsg.Node.PipelineNode.Starting
@@ -27,6 +30,8 @@ public static class NotificationHandlerExtensions
             or MaaMsg.Node.Action.Starting
             or MaaMsg.Node.NextList.Starting
             or MaaMsg.Node.Recognition.Starting
+            or MaaMsg.Node.WaitFreezes.Starting
+            or MaaMsg.Context.Task.Starting
             or MaaMsg.Tasker.Task.Starting
             => NotificationType.Starting,
 
@@ -38,6 +43,8 @@ public static class NotificationHandlerExtensions
             or MaaMsg.Node.Action.Succeeded
             or MaaMsg.Node.NextList.Succeeded
             or MaaMsg.Node.Recognition.Succeeded
+            or MaaMsg.Node.WaitFreezes.Succeeded
+            or MaaMsg.Context.Task.Succeeded
             or MaaMsg.Tasker.Task.Succeeded
             => NotificationType.Succeeded,
 
@@ -49,11 +56,33 @@ public static class NotificationHandlerExtensions
             or MaaMsg.Node.Action.Failed
             or MaaMsg.Node.NextList.Failed
             or MaaMsg.Node.Recognition.Failed
+            or MaaMsg.Node.WaitFreezes.Failed
+            or MaaMsg.Context.Task.Failed
             or MaaMsg.Tasker.Task.Failed
             => NotificationType.Failed,
 
+        MaaMsg.Tasker.Task.Cancelled
+            or MaaMsg.Context.Task.Cancelled
+            or MaaMsg.Node.PipelineNode.Cancelled
+            or MaaMsg.Node.RecognitionNode.Cancelled
+            or MaaMsg.Node.ActionNode.Cancelled
+            or MaaMsg.Node.NextList.Cancelled
+            or MaaMsg.Node.Recognition.Cancelled
+            or MaaMsg.Node.Action.Cancelled
+            or MaaMsg.Node.WaitFreezes.Cancelled
+            => NotificationType.Cancelled,
+
+        MaaMsg.Node.Transition => NotificationType.Transition,
         _ => NotificationType.Unknown,
     };
+
+    internal static bool IsCancelledTask(string details)
+    {
+        using var payload = JsonDocument.Parse(details);
+        return payload.RootElement.TryGetProperty("status", out var status)
+            && status.ValueKind == JsonValueKind.Number && status.TryGetInt32(out var value)
+            && value == (int)MaaJobStatus.Cancelled;
+    }
 
     /// <summary>
     ///     Converts a notificationHandler to a delegate used for <see cref="Abstractions.IMaaCommon.Callback"/>.
@@ -90,42 +119,50 @@ public static class NotificationHandlerExtensions
 
     /// <inheritdoc cref="ToCallback{TDetail, TContext}"/>
     public static EventHandler<MaaCallbackEventArgs> ToCallback<TContext>(this NotificationHandler<ResourceLoadingDetail, TContext> notify) where TContext : IMaaResource
-        => notify.ToCallback(MaaMsg.Resource.Loading.Prefix);
+        => notify.ToCallback(MaaMsg.Resource.Loading.Prefix + ".");
 
     /// <inheritdoc cref="ToCallback{TDetail, TContext}"/>
     public static EventHandler<MaaCallbackEventArgs> ToCallback<TContext>(this NotificationHandler<ControllerActionDetail, TContext> notify) where TContext : IMaaController
-        => notify.ToCallback(MaaMsg.Controller.Action.Prefix);
+        => notify.ToCallback(MaaMsg.Controller.Action.Prefix + ".");
 
     /// <inheritdoc cref="ToCallback{TDetail, TContext}"/>
     public static EventHandler<MaaCallbackEventArgs> ToCallback<TContext>(this NotificationHandler<TaskerTaskDetail, TContext> notify) where TContext : IMaaTasker
-        => notify.ToCallback(MaaMsg.Tasker.Task.Prefix);
+        => notify.ToCallback(MaaMsg.Tasker.Task.Prefix + ".");
 
     /// <inheritdoc cref="ToCallback{TDetail, TContext}"/>
     public static EventHandler<MaaCallbackEventArgs> ToCallback<TContext>(this NotificationHandler<PipelineNodeDetail, TContext> notify) where TContext : IMaaContext
-        => notify.ToCallback(MaaMsg.Node.PipelineNode.Prefix);
+        => notify.ToCallback(MaaMsg.Node.PipelineNode.Prefix + ".");
 
     /// <inheritdoc cref="ToCallback{TDetail, TContext}"/>
     public static EventHandler<MaaCallbackEventArgs> ToCallback<TContext>(this NotificationHandler<RecognitionNodeDetail, TContext> notify) where TContext : IMaaContext
-        => notify.ToCallback(MaaMsg.Node.RecognitionNode.Prefix);
+        => notify.ToCallback(MaaMsg.Node.RecognitionNode.Prefix + ".");
 
     /// <inheritdoc cref="ToCallback{TDetail, TContext}"/>
     public static EventHandler<MaaCallbackEventArgs> ToCallback<TContext>(this NotificationHandler<ActionNodeDetail, TContext> notify) where TContext : IMaaContext
-        => notify.ToCallback(MaaMsg.Node.ActionNode.Prefix);
+        => notify.ToCallback(MaaMsg.Node.ActionNode.Prefix + ".");
 
     /// <inheritdoc cref="ToCallback{TDetail, TContext}"/>
     public static EventHandler<MaaCallbackEventArgs> ToCallback<TContext>(this NotificationHandler<NodeNextListDetail, TContext> notify) where TContext : IMaaContext
-        => notify.ToCallback(MaaMsg.Node.NextList.Prefix);
+        => notify.ToCallback(MaaMsg.Node.NextList.Prefix + ".");
 
     /// <inheritdoc cref="ToCallback{TDetail, TContext}"/>
     public static EventHandler<MaaCallbackEventArgs> ToCallback<TContext>(this NotificationHandler<NodeRecognitionDetail, TContext> notify) where TContext : IMaaContext
-        => notify.ToCallback(MaaMsg.Node.Recognition.Prefix);
+        => notify.ToCallback(MaaMsg.Node.Recognition.Prefix + ".");
 
     /// <inheritdoc cref="ToCallback{TDetail, TContext}"/>
     public static EventHandler<MaaCallbackEventArgs> ToCallback<TContext>(this NotificationHandler<NodeActionDetail, TContext> notify) where TContext : IMaaContext
-        => notify.ToCallback(MaaMsg.Node.Action.Prefix);
+        => notify.ToCallback(MaaMsg.Node.Action.Prefix + ".");
 
     /// <inheritdoc cref="ToCallback{TDetail, TContext}"/>
     public static EventHandler<MaaCallbackEventArgs> ToCallback<TContext>(this NotificationHandler<NodeWaitFreezesDetail, TContext> notify) where TContext : IMaaContext
-        => notify.ToCallback(MaaMsg.Node.WaitFreezes.Prefix);
+        => notify.ToCallback(MaaMsg.Node.WaitFreezes.Prefix + ".");
+
+    /// <inheritdoc cref="ToCallback{TDetail, TContext}"/>
+    public static EventHandler<MaaCallbackEventArgs> ToCallback<TContext>(this NotificationHandler<ContextTaskDetail, TContext> notify) where TContext : IMaaContext
+        => notify.ToCallback(MaaMsg.Context.Task.Prefix + ".");
+
+    /// <inheritdoc cref="ToCallback{TDetail, TContext}"/>
+    public static EventHandler<MaaCallbackEventArgs> ToCallback<TContext>(this NotificationHandler<NodeTransitionDetail, TContext> notify) where TContext : IMaaContext
+        => notify.ToCallback(MaaMsg.Node.Transition);
 }
 
