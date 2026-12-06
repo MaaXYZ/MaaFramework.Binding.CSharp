@@ -291,7 +291,7 @@ public static partial class MaaController
     public static partial MaaCtrlId MaaControllerPostPressKey(MaaControllerHandle ctrl, int keycode);
 
     [LibraryImport("MaaFramework", StringMarshalling = StringMarshalling.Utf8)]
-    public static partial MaaControllerHandle MaaCustomControllerCreateV2([MarshalUsing(typeof(MaaMarshaller))] Custom.IMaaCustomController controller, nint controllerArg, uint abiVersion, MaaSize structSize);
+    public static partial MaaControllerHandle MaaCustomControllerCreateV2(MaaCustomControllerCallbacksHandle callbacks, nint controllerArg, uint abiVersion, MaaSize structSize);
 
     [LibraryImport("MaaFramework", StringMarshalling = StringMarshalling.Utf8)]
     public static partial MaaControllerHandle MaaCustomControllerCreateFromLibrary(string libraryPath, string configJson);

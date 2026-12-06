@@ -37,14 +37,14 @@ public class MaaCustomController : MaaController
         ArgumentNullException.ThrowIfNull(api);
 
         _api = api;
-        var handle = MaaCustomControllerCreateV2(_api, nint.Zero, MaaCustomControllerMarshaller.AbiVersion, MaaCustomControllerMarshaller.TableSize);
-        SetHandle(handle, needReleased: true);
+        var table = new MaaCustomControllerMarshaller.ManagedToUnmanagedIn();
+        table.FromManaged(_api);
+        var callbacks = table.ToUnmanaged();
         try
         {
-            MaaInteroperationException.ThrowIf(handle == 0, "Failed to create a custom controller.");
-            _ = MaaControllerAddSink(handle, MaaEventCallback, (nint)MaaHandleType.Controller);
-            if (link == LinkOption.Start)
-                LinkStartOnConstructed(check, "", api.Name);
+            var name = api.Name;
+            var handle = MaaCustomControllerCreateV2(callbacks, nint.Zero, MaaCustomControllerMarshaller.AbiVersion, MaaCustomControllerMarshaller.TableSize);
+            InitializeController(handle, link, check, name);
         }
         catch
         {

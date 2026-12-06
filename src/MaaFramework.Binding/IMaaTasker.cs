@@ -201,5 +201,5 @@ public interface IMaaTasker : IMaaCommon, IMaaOption<TaskerOption>, IMaaDisposab
     bool GetLatestNode(string nodeName, out MaaNodeId latestId);
 
     /// <summary>Gets the current retention status of a recognition result (available, not_captured, disabled, budget_exceeded or evicted).</summary>
-    bool GetRecognitionImageStatus(MaaRecoId recognitionId, [MaybeNullWhen(false)] out string status);
+    bool GetRecognitionImageStatus(MaaRecoId recognitionId, [MaybeNullWhen(false)] out string status) => throw new NotSupportedException();
 }

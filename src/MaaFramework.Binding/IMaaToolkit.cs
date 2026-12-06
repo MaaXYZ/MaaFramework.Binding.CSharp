@@ -29,13 +29,13 @@ public interface IMaaToolkit
     IMaaToolkitMacOS MacOS { get; }
 
     /// <summary>Discovers iOS devices over USB and Wi-Fi.</summary>
-    IMaaToolkitIosDevice IosDevice { get; }
+    IMaaToolkitIosDevice IosDevice => throw new NotSupportedException();
 
     /// <summary>Finds local Gamescope instances.</summary>
-    IReadOnlyList<GamescopeInstanceInfo> FindGamescopeInstances();
+    IReadOnlyList<GamescopeInstanceInfo> FindGamescopeInstances() => throw new NotSupportedException();
 
     /// <summary>Creates a desktop portal screen capture session.</summary>
-    IMaaPortalHelper CreatePortalHelper();
+    IMaaPortalHelper CreatePortalHelper() => throw new NotSupportedException();
 }
 
 /// <summary>

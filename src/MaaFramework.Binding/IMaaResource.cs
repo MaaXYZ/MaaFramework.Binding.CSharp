@@ -167,5 +167,5 @@ public interface IMaaResource : IMaaCommon, IMaaOption<ResourceOption>, IMaaDisp
     bool GetDefaultActionParam(string type, [MaybeNullWhen(false)][StringSyntax("Json")] out string param);
 
     /// <summary>Gets structured JSON diagnostics for a resource load job.</summary>
-    bool GetLoadDetail(long resourceId, [MaybeNullWhen(false)][StringSyntax("Json")] out string detail);
+    bool GetLoadDetail(long resourceId, [MaybeNullWhen(false)][StringSyntax("Json")] out string detail) => throw new NotSupportedException();
 }
