@@ -120,6 +120,34 @@ public class Test_Framework6
     }
 
     [TestMethod]
+    public void IosConnectionsExposeTransportAndPreserveRawFields()
+    {
+        const string candidates = """
+            [
+              {"transport":"usb","connection_type":"USB"},
+              {"transport":"wifi","address":"fe80::1%4","port":49153,"interface":"en4",
+               "paired":true,"pairing":"record_present","connection_type":"RemotePairing"},
+              {"transport":"new-transport","future":42}
+            ]
+            """;
+        var device = new IosDeviceInfo("iPhone", "udid", "paired", candidates, IosScreencapMethods.Default);
+        Assert.AreEqual(candidates, device.ConnectionsJson);
+        Assert.AreEqual(3, device.Connections.Count);
+        Assert.AreEqual(IosConnectionMethod.USB, device.Connections[0].ConnectionMethod);
+        Assert.IsNull(device.Connections[0].Port);
+        var wifi = device.Connections[1];
+        Assert.AreEqual(IosConnectionMethod.WiFi, wifi.ConnectionMethod);
+        Assert.AreEqual("fe80::1%4", wifi.Address);
+        Assert.AreEqual((ushort)49153, wifi.Port);
+        Assert.AreEqual("en4", wifi.InterfaceName);
+        Assert.IsTrue(wifi.Paired);
+        Assert.AreEqual("record_present", wifi.Pairing);
+        Assert.AreEqual("RemotePairing", wifi.ConnectionType);
+        Assert.AreEqual("new-transport", device.Connections[2].Transport);
+        Assert.IsNull(device.Connections[2].ConnectionMethod);
+    }
+
+    [TestMethod]
     public void CancelledIosDiscoveryReturnsDiagnostics()
     {
         using var cancel = new CancellationTokenSource();
