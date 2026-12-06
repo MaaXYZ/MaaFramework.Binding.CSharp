@@ -31,12 +31,6 @@
           "MSTest.Analyzers": "3.10.2"
         }
       },
-      "SixLabors.ImageSharp": {
-        "type": "Direct",
-        "requested": "[3.1.11, )",
-        "resolved": "3.1.11",
-        "contentHash": "JfPLyigLthuE50yi6tMt7Amrenr/fA31t2CvJyhy/kQmfulIBAqo5T/YFUSRHtuYPXRSaUHygFeh6Qd933EoSw=="
-      },
       "SonarAnalyzer.CSharp": {
         "type": "Direct",
         "requested": "[10.10.0.116381, )",
@@ -45,33 +39,33 @@
       },
       "Maa.Framework.Runtime.linux-arm64": {
         "type": "Transitive",
-        "resolved": "5.10.5",
-        "contentHash": "XHwz7nNqhnCIDyHQU2NTQZF5d2rqZHjDRUVJxwa2HqlGeWpSji3X2UCDCeQ28kkGiX20f9rfVDiOmPCxo4Shvw=="
+        "resolved": "6.0.0",
+        "contentHash": "lDGYmvfV7KRcBQH8/2W5EPtMrlefgjlc+U9p1LlVxdLqN8oxAB3WdGcdlcoR3nmn3C29y7aZODeOrxNoQF2LMQ=="
       },
       "Maa.Framework.Runtime.linux-x64": {
         "type": "Transitive",
-        "resolved": "5.10.5",
-        "contentHash": "VJwivZAAFMfEt5NQPtTS6ti6GyMYcfjnD209NBR9BrxhsAHaqSxu5JiH65+6/LjY2HYeFZJEk+up3pOJKKI57Q=="
+        "resolved": "6.0.0",
+        "contentHash": "4kAdImrvs7BOoFOagyxoKegowsGqC3I7WV882YnHqEn+78tXcolHErbPalA5OZndZ1LZkNwk04aPJ7bX9g/sbg=="
       },
       "Maa.Framework.Runtime.osx-arm64": {
         "type": "Transitive",
-        "resolved": "5.10.5",
-        "contentHash": "/VRz97qM2eJqaUDFEsRdxzUGZGzXpi6c8awcf0qmM8/1wOqNzgLsK3aOH0fv9eD1UWJf5/1anfgq58Jf4jNH/Q=="
+        "resolved": "6.0.0",
+        "contentHash": "s+Tx4dONiAYDiwbkm3guQaKpCVSAK4aRuAatx2bxa3bjOaDbjCDTZxykYEp86GfAFL2ylqm2Q4Q4D3pmxFRpDg=="
       },
       "Maa.Framework.Runtime.osx-x64": {
         "type": "Transitive",
-        "resolved": "5.10.5",
-        "contentHash": "IO7ff5fH5L2bMmOfNbF6OzyaEdEejbtBcOXXeWUKRvvSm+bLjKVonK8LhOetJ4+eq3ppM2DkR3x4vD8EKd2BAQ=="
+        "resolved": "6.0.0",
+        "contentHash": "3IHh7Rc8aFxEZCeWqiAujS/KXxArfBZ+0XAOd5oPTfUg1qmfUyMVeSlZiONJVgRbQVItTal9CQrNXF+HT9TvJw=="
       },
       "Maa.Framework.Runtime.win-arm64": {
         "type": "Transitive",
-        "resolved": "5.10.5",
-        "contentHash": "FbHsM9jGO59t1KZJHhFQTRYQMSDo+PK7Zcvs1AzC0V9PlBaWsUl1RH4Z/h63Lh2NZIrSQj88uriBgMi5GCRbdg=="
+        "resolved": "6.0.0",
+        "contentHash": "Efu3IUMRPOwoV7tNFeIgn2yzll9rt6lTQs5R2IKQ6CouAwAxeZYN/xsENItwnKMHLmHQ1WNe/qE0WLVpAJpS1g=="
       },
       "Maa.Framework.Runtime.win-x64": {
         "type": "Transitive",
-        "resolved": "5.10.5",
-        "contentHash": "3B+m77FjnDq4u8LGA+tI8EokZLv1aVlIhzXRon7xsPlM59Ak5Vy84LlGmM14ajvaLeTKGYWSxC/yXuYnaHQoQg=="
+        "resolved": "6.0.0",
+        "contentHash": "CaFxzzF7eNj8t2sowJM2ov4DwxkCeEy6WMf8Mg1ZNWf3YA7n5jGQftUjCVXgBj1XXqDIpEqjk+KQDIOuKktzPg=="
       },
       "Microsoft.ApplicationInsights": {
         "type": "Transitive",
@@ -174,7 +168,7 @@
         "type": "Project",
         "dependencies": {
           "Maa.Framework.Native": "[1.0.0-dev, )",
-          "Maa.Framework.Runtimes": "[5.10.5, )"
+          "Maa.Framework.Runtimes": "[6.0.0, )"
         }
       },
       "Maa.Framework.Binding": {
@@ -207,16 +201,16 @@
       },
       "Maa.Framework.Runtimes": {
         "type": "CentralTransitive",
-        "requested": "[5.10.5, )",
-        "resolved": "5.10.5",
-        "contentHash": "BHRMMejjytsRUtkCffwRiM8Rc7CR7xN+H9u0Z0vWXfVAXDQLQyla4fzS6V1AHozdiW0p8RGCG+ahjoWrIh5f1g==",
+        "requested": "[6.0.0, )",
+        "resolved": "6.0.0",
+        "contentHash": "ENzquJE5nv/PB/w/tDb1ZIuclvy1dvDDKIfooL8OwnU1WMkaMBiejkBHlDGh3B8niejUMiZyduodXENukyPqbA==",
         "dependencies": {
-          "Maa.Framework.Runtime.linux-arm64": "5.10.5",
-          "Maa.Framework.Runtime.linux-x64": "5.10.5",
-          "Maa.Framework.Runtime.osx-arm64": "5.10.5",
-          "Maa.Framework.Runtime.osx-x64": "5.10.5",
-          "Maa.Framework.Runtime.win-arm64": "5.10.5",
-          "Maa.Framework.Runtime.win-x64": "5.10.5"
+          "Maa.Framework.Runtime.linux-arm64": "6.0.0",
+          "Maa.Framework.Runtime.linux-x64": "6.0.0",
+          "Maa.Framework.Runtime.osx-arm64": "6.0.0",
+          "Maa.Framework.Runtime.osx-x64": "6.0.0",
+          "Maa.Framework.Runtime.win-arm64": "6.0.0",
+          "Maa.Framework.Runtime.win-x64": "6.0.0"
         }
       }
     },
@@ -250,12 +244,6 @@
           "MSTest.Analyzers": "3.10.2"
         }
       },
-      "SixLabors.ImageSharp": {
-        "type": "Direct",
-        "requested": "[3.1.11, )",
-        "resolved": "3.1.11",
-        "contentHash": "JfPLyigLthuE50yi6tMt7Amrenr/fA31t2CvJyhy/kQmfulIBAqo5T/YFUSRHtuYPXRSaUHygFeh6Qd933EoSw=="
-      },
       "SonarAnalyzer.CSharp": {
         "type": "Direct",
         "requested": "[10.10.0.116381, )",
@@ -264,33 +252,33 @@
       },
       "Maa.Framework.Runtime.linux-arm64": {
         "type": "Transitive",
-        "resolved": "5.10.5",
-        "contentHash": "XHwz7nNqhnCIDyHQU2NTQZF5d2rqZHjDRUVJxwa2HqlGeWpSji3X2UCDCeQ28kkGiX20f9rfVDiOmPCxo4Shvw=="
+        "resolved": "6.0.0",
+        "contentHash": "lDGYmvfV7KRcBQH8/2W5EPtMrlefgjlc+U9p1LlVxdLqN8oxAB3WdGcdlcoR3nmn3C29y7aZODeOrxNoQF2LMQ=="
       },
       "Maa.Framework.Runtime.linux-x64": {
         "type": "Transitive",
-        "resolved": "5.10.5",
-        "contentHash": "VJwivZAAFMfEt5NQPtTS6ti6GyMYcfjnD209NBR9BrxhsAHaqSxu5JiH65+6/LjY2HYeFZJEk+up3pOJKKI57Q=="
+        "resolved": "6.0.0",
+        "contentHash": "4kAdImrvs7BOoFOagyxoKegowsGqC3I7WV882YnHqEn+78tXcolHErbPalA5OZndZ1LZkNwk04aPJ7bX9g/sbg=="
       },
       "Maa.Framework.Runtime.osx-arm64": {
         "type": "Transitive",
-        "resolved": "5.10.5",
-        "contentHash": "/VRz97qM2eJqaUDFEsRdxzUGZGzXpi6c8awcf0qmM8/1wOqNzgLsK3aOH0fv9eD1UWJf5/1anfgq58Jf4jNH/Q=="
+        "resolved": "6.0.0",
+        "contentHash": "s+Tx4dONiAYDiwbkm3guQaKpCVSAK4aRuAatx2bxa3bjOaDbjCDTZxykYEp86GfAFL2ylqm2Q4Q4D3pmxFRpDg=="
       },
       "Maa.Framework.Runtime.osx-x64": {
         "type": "Transitive",
-        "resolved": "5.10.5",
-        "contentHash": "IO7ff5fH5L2bMmOfNbF6OzyaEdEejbtBcOXXeWUKRvvSm+bLjKVonK8LhOetJ4+eq3ppM2DkR3x4vD8EKd2BAQ=="
+        "resolved": "6.0.0",
+        "contentHash": "3IHh7Rc8aFxEZCeWqiAujS/KXxArfBZ+0XAOd5oPTfUg1qmfUyMVeSlZiONJVgRbQVItTal9CQrNXF+HT9TvJw=="
       },
       "Maa.Framework.Runtime.win-arm64": {
         "type": "Transitive",
-        "resolved": "5.10.5",
-        "contentHash": "FbHsM9jGO59t1KZJHhFQTRYQMSDo+PK7Zcvs1AzC0V9PlBaWsUl1RH4Z/h63Lh2NZIrSQj88uriBgMi5GCRbdg=="
+        "resolved": "6.0.0",
+        "contentHash": "Efu3IUMRPOwoV7tNFeIgn2yzll9rt6lTQs5R2IKQ6CouAwAxeZYN/xsENItwnKMHLmHQ1WNe/qE0WLVpAJpS1g=="
       },
       "Maa.Framework.Runtime.win-x64": {
         "type": "Transitive",
-        "resolved": "5.10.5",
-        "contentHash": "3B+m77FjnDq4u8LGA+tI8EokZLv1aVlIhzXRon7xsPlM59Ak5Vy84LlGmM14ajvaLeTKGYWSxC/yXuYnaHQoQg=="
+        "resolved": "6.0.0",
+        "contentHash": "CaFxzzF7eNj8t2sowJM2ov4DwxkCeEy6WMf8Mg1ZNWf3YA7n5jGQftUjCVXgBj1XXqDIpEqjk+KQDIOuKktzPg=="
       },
       "Microsoft.ApplicationInsights": {
         "type": "Transitive",
@@ -401,7 +389,7 @@
         "type": "Project",
         "dependencies": {
           "Maa.Framework.Native": "[1.0.0-dev, )",
-          "Maa.Framework.Runtimes": "[5.10.5, )"
+          "Maa.Framework.Runtimes": "[6.0.0, )"
         }
       },
       "Maa.Framework.Binding": {
@@ -434,16 +422,16 @@
       },
       "Maa.Framework.Runtimes": {
         "type": "CentralTransitive",
-        "requested": "[5.10.5, )",
-        "resolved": "5.10.5",
-        "contentHash": "BHRMMejjytsRUtkCffwRiM8Rc7CR7xN+H9u0Z0vWXfVAXDQLQyla4fzS6V1AHozdiW0p8RGCG+ahjoWrIh5f1g==",
+        "requested": "[6.0.0, )",
+        "resolved": "6.0.0",
+        "contentHash": "ENzquJE5nv/PB/w/tDb1ZIuclvy1dvDDKIfooL8OwnU1WMkaMBiejkBHlDGh3B8niejUMiZyduodXENukyPqbA==",
         "dependencies": {
-          "Maa.Framework.Runtime.linux-arm64": "5.10.5",
-          "Maa.Framework.Runtime.linux-x64": "5.10.5",
-          "Maa.Framework.Runtime.osx-arm64": "5.10.5",
-          "Maa.Framework.Runtime.osx-x64": "5.10.5",
-          "Maa.Framework.Runtime.win-arm64": "5.10.5",
-          "Maa.Framework.Runtime.win-x64": "5.10.5"
+          "Maa.Framework.Runtime.linux-arm64": "6.0.0",
+          "Maa.Framework.Runtime.linux-x64": "6.0.0",
+          "Maa.Framework.Runtime.osx-arm64": "6.0.0",
+          "Maa.Framework.Runtime.osx-x64": "6.0.0",
+          "Maa.Framework.Runtime.win-arm64": "6.0.0",
+          "Maa.Framework.Runtime.win-x64": "6.0.0"
         }
       }
     }

@@ -27,6 +27,15 @@ public interface IMaaToolkit
     ///     Gets the MaaToolkit macOS helper.
     /// </summary>
     IMaaToolkitMacOS MacOS { get; }
+
+    /// <summary>Discovers iOS devices over USB and Wi-Fi.</summary>
+    IMaaToolkitIosDevice IosDevice { get; }
+
+    /// <summary>Finds local Gamescope instances.</summary>
+    IReadOnlyList<GamescopeInstanceInfo> FindGamescopeInstances();
+
+    /// <summary>Creates a desktop portal screen capture session.</summary>
+    IMaaPortalHelper CreatePortalHelper();
 }
 
 /// <summary>
@@ -120,4 +129,31 @@ public interface IMaaToolkitMacOS
     /// <param name="permission">The permission to reveal settings for.</param>
     /// <returns><see langword="true"/> if the settings were revealed successfully; otherwise, <see langword="false"/>.</returns>
     bool RevealPermissionSettings(MacOSPermission permission);
+}
+
+/// <summary>Discovers iOS devices without pairing or starting a media session.</summary>
+public interface IMaaToolkitIosDevice
+{
+    /// <summary>Returns discovery success, the device snapshot and any JSON warnings.</summary>
+    bool Find(out IReadOnlyList<IosDeviceInfo> devices, out string warnings, IosConnectionMethod connectionMethod = IosConnectionMethod.Auto,
+        [StringSyntax("Json")] string optionsJson = "{}", CancellationToken cancellationToken = default);
+}
+
+/// <summary>Owns the portal session until its PipeWire descriptor is transferred.</summary>
+public interface IMaaPortalHelper : IDisposable
+{
+    /// <summary>Opens the screen capture stream.</summary>
+    bool OpenStream();
+
+    /// <summary>Gets or sets whether to persist the session.</summary>
+    bool Persist { get; set; }
+
+    /// <summary>Gets or sets the portal restore token.</summary>
+    string? RestoreToken { get; set; }
+
+    /// <summary>Transfers the PipeWire file descriptor to the caller. Pass it to the controller or close it. Returns -1 before a stream is open.</summary>
+    int TakePipeWireFileDescriptor();
+
+    /// <summary>Gets the PipeWire stream node ID.</summary>
+    uint PipeWireNodeId { get; }
 }

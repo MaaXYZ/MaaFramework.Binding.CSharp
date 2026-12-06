@@ -122,4 +122,8 @@ public static partial class MaaTasker
     [LibraryImport("MaaFramework", StringMarshalling = StringMarshalling.Utf8)]
     [return: MarshalAs(UnmanagedType.U1)]
     public static partial bool MaaTaskerGetLatestNode(MaaTaskerHandle tasker, string nodeName, out MaaNodeId latestId);
+
+    [LibraryImport("MaaFramework", StringMarshalling = StringMarshalling.Utf8)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    public static partial bool MaaTaskerGetRecognitionImageStatus(MaaTaskerHandle handle, MaaRecoId recognitionId, MaaStringBufferHandle buffer);
 }

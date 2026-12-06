@@ -24,6 +24,9 @@ namespace MaaFramework.Binding.Interop.Native;
 [CustomMarshaller(typeof(IMaaCustomController), MarshalMode.ManagedToUnmanagedIn, typeof(ManagedToUnmanagedIn))]
 public static class MaaCustomControllerMarshaller
 {
+    internal const uint AbiVersion = 1;
+    internal static MaaSize TableSize => (MaaSize)Marshal.SizeOf<Unmanaged>();
+
     private static readonly ConcurrentDictionary<IMaaCustomController, ManagedToUnmanagedIn> s_instances = [];
 
     /// <summary>
@@ -231,7 +234,7 @@ public static class MaaCustomControllerMarshaller
     /// </summary>
     [return: MarshalAs(UnmanagedType.U1)]
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-    public delegate bool ShellDelegate(string cmd, long timeout, nint transArg, MaaStringBufferHandle buffer);
+    public delegate bool ShellDelegate([MarshalAs(UnmanagedType.LPUTF8Str)] string cmd, long timeout, nint transArg, MaaStringBufferHandle buffer);
 
     [return: MarshalAs(UnmanagedType.U1)]
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]

@@ -19,5 +19,8 @@ public enum MaaJobStatus : System.Int32
     Running = 2000,
     Succeeded = 3000,
     Failed = 4000,
+
+    /// <summary>The job was cancelled by a stop request.</summary>
+    Cancelled = 6000,
 }
 

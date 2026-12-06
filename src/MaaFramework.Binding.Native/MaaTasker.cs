@@ -481,4 +481,8 @@ public class MaaTasker : MaaCommon, IMaaTasker<MaaTaskerHandle>, IMaaPost
     /// </remarks>
     public bool GetLatestNode(string nodeName, out MaaNodeId latestId)
         => MaaTaskerGetLatestNode(Handle, nodeName, out latestId);
+
+    /// <inheritdoc/>
+    public bool GetRecognitionImageStatus(MaaRecoId recognitionId, [MaybeNullWhen(false)] out string status)
+        => MaaStringBuffer.TryGetValue(out status, buffer => MaaTaskerGetRecognitionImageStatus(Handle, recognitionId, buffer));
 }

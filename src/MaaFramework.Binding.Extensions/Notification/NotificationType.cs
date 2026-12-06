@@ -24,4 +24,10 @@ public enum NotificationType
     ///     Failed notification.
     /// </summary>
     Failed = 3,
+
+    /// <summary>A stop request cancelled this operation.</summary>
+    Cancelled = 4,
+
+    /// <summary>The scheduler moved between nodes.</summary>
+    Transition = 5,
 }

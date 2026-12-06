@@ -1,9 +1,8 @@
 ﻿using MaaFramework.Binding.Abstractions;
 using MaaFramework.Binding.Buffers;
+using System.Buffers.Binary;
 using System.Runtime.InteropServices;
 using MaaFramework.Binding.Notification;
-using SixLabors.ImageSharp;
-using SixLabors.ImageSharp.Processing;
 
 namespace MaaFramework.Binding.UnitTests;
 
@@ -334,26 +333,23 @@ public class Test_IMaaController
         using var buffer = GetImage(type, maaController);
         Assert.IsTrue(
             buffer.TryGetEncodedData(out Stream? data));
-        using var image = Image.Load(data);
-        Assert.AreEqual(
-            image.Height, buffer.Height);
-        Assert.AreEqual(
-            image.Width, buffer.Width);
+        using (data)
+            AssertPngSize(data, buffer.Width, buffer.Height);
 
-        using var stream = new MemoryStream();
-        image.Mutate(static c => c.Resize(30, 30));
-        image.Save(stream, image.Metadata.DecodedImageFormat!);
-        stream.Position = 0;
-        Assert.IsTrue(
-            buffer.TrySetEncodedData(stream));
+        using var stream = File.OpenRead(Common.ImagePath);
+        Assert.IsTrue(buffer.TrySetEncodedData(stream));
+        Assert.IsTrue(buffer.TryGetEncodedData(out data));
+        using (data)
+            AssertPngSize(data, 1920, 1080);
 
-        Assert.IsTrue(
-            buffer.TryGetEncodedData(out data));
-        using var resizeImage = Image.Load(data);
-        Assert.AreEqual(
-            30, image.Height);
-        Assert.AreEqual(
-            30, image.Width);
+        static void AssertPngSize(Stream encoded, int width, int height)
+        {
+            Span<byte> header = stackalloc byte[24];
+            encoded.ReadExactly(header);
+            Assert.IsTrue(header.Slice(12, 4).SequenceEqual("IHDR"u8));
+            Assert.AreEqual(width, BinaryPrimitives.ReadInt32BigEndian(header[16..20]));
+            Assert.AreEqual(height, BinaryPrimitives.ReadInt32BigEndian(header[20..24]));
+        }
     }
 
     [TestMethod]

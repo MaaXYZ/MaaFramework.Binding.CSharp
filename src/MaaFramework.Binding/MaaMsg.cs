@@ -12,7 +12,7 @@
 
 namespace MaaFramework.Binding.Notification;
 
-// MaaApiDocument _version: (main) v5.10.5
+// MaaFramework v6.0.0
 /// <summary>
 ///  A callback consists of a message and a payload.
 ///  The message is a string that indicates the type of the message.
@@ -22,6 +22,9 @@ public static class MaaMsg
 {
     public static class Resource
     {
+        public const string Created = "Resource.Created";
+        public const string Destroying = "Resource.Destroying";
+
         /// <summary>
         ///     The message for the resource loading.
         /// </summary>
@@ -52,6 +55,9 @@ public static class MaaMsg
     }
     public static class Controller
     {
+        public const string Created = "Controller.Created";
+        public const string Destroying = "Controller.Destroying";
+
         /// <summary>
         ///     Message for the controller actions.
         /// </summary>
@@ -83,6 +89,9 @@ public static class MaaMsg
     }
     public static class Tasker
     {
+        public const string Created = "Tasker.Created";
+        public const string Destroying = "Tasker.Destroying";
+
         /// <summary>
         ///     Message for the task.
         /// </summary>
@@ -109,10 +118,26 @@ public static class MaaMsg
 
             /// <inheritdoc cref="MaaMsg.Tasker.Task"/>
             public const string Failed = "Tasker.Task.Failed";
+
+            public const string Cancelled = "Tasker.Task.Cancelled";
         }
     }
+    public static class Context
+    {
+        public static class Task
+        {
+            public const string Prefix = "Context.Task";
+            public const string Starting = "Context.Task.Starting";
+            public const string Succeeded = "Context.Task.Succeeded";
+            public const string Failed = "Context.Task.Failed";
+            public const string Cancelled = "Context.Task.Cancelled";
+        }
+    }
+
     public static class Node
     {
+        public const string Transition = "Node.Transition";
+
         /// <summary>
         ///     Message for the node.
         /// </summary>
@@ -139,6 +164,8 @@ public static class MaaMsg
 
             /// <inheritdoc cref="MaaMsg.Node.PipelineNode"/>
             public const string Failed = "Node.PipelineNode.Failed";
+
+            public const string Cancelled = "Node.PipelineNode.Cancelled";
         }
 
         /// <summary>
@@ -167,6 +194,8 @@ public static class MaaMsg
 
             /// <inheritdoc cref="MaaMsg.Node.RecognitionNode"/>
             public const string Failed = "Node.RecognitionNode.Failed";
+
+            public const string Cancelled = "Node.RecognitionNode.Cancelled";
         }
 
         /// <summary>
@@ -195,6 +224,8 @@ public static class MaaMsg
 
             /// <inheritdoc cref="MaaMsg.Node.ActionNode"/>
             public const string Failed = "Node.ActionNode.Failed";
+
+            public const string Cancelled = "Node.ActionNode.Cancelled";
         }
 
         /// <summary>
@@ -230,6 +261,8 @@ public static class MaaMsg
 
             /// <inheritdoc cref="MaaMsg.Node.NextList"/>
             public const string Failed = "Node.NextList.Failed";
+
+            public const string Cancelled = "Node.NextList.Cancelled";
         }
 
         /// <summary>
@@ -259,6 +292,8 @@ public static class MaaMsg
 
             /// <inheritdoc cref="MaaMsg.Node.Recognition"/>
             public const string Failed = "Node.Recognition.Failed";
+
+            public const string Cancelled = "Node.Recognition.Cancelled";
         }
 
         /// <summary>
@@ -287,6 +322,8 @@ public static class MaaMsg
 
             /// <inheritdoc cref="MaaMsg.Node.Action"/>
             public const string Failed = "Node.Action.Failed";
+
+            public const string Cancelled = "Node.Action.Cancelled";
         }
 
         /// <summary>
@@ -326,6 +363,8 @@ public static class MaaMsg
 
             /// <inheritdoc cref="MaaMsg.Node.WaitFreezes"/>
             public const string Failed = "Node.WaitFreezes.Failed";
+
+            public const string Cancelled = "Node.WaitFreezes.Cancelled";
         }
     }
 }

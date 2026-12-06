@@ -5,12 +5,11 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageVersion Include="Maa.AgentBinary" Version="1.2.0" />
-    <PackageVersion Include="Maa.Framework.Runtimes" Version="5.10.5" />
+    <PackageVersion Include="Maa.Framework.Runtimes" Version="6.0.0" />
     <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="17.14.1" Condition="'$(TargetFramework)' != 'net7.0'" />
     <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="17.13.0" Condition="'$(TargetFramework)' == 'net7.0'" />
     <PackageVersion Include="MSTest.TestAdapter" Version="3.10.2" />
     <PackageVersion Include="MSTest.TestFramework" Version="3.10.2" />
-    <PackageVersion Include="SixLabors.ImageSharp" Version="3.1.11" />
     <PackageVersion Include="SonarAnalyzer.CSharp" Version="10.10.0.116381" />
   </ItemGroup>
 </Project>

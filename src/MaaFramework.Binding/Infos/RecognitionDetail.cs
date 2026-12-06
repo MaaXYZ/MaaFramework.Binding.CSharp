@@ -13,8 +13,8 @@ namespace MaaFramework.Binding;
 /// <param name="Hit">Gets a value indicates whether the recognition is hit.</param>
 /// <param name="HitBox">Gets the hit box if hit; otherwise <see langword="null"/>.</param>
 /// <param name="Detail">Gets the recognition detail.</param>
-/// <param name="Raw">Gets the raw image on the recognition completing if in debug mode; otherwise <see langword="null"/>.</param>
-/// <param name="Draws">Gets the draw images on the recognition completed if in debug mode; otherwise <see langword="null"/>.</param>
+/// <param name="Raw">Gets the raw image when captured and retained by the cache; otherwise <see langword="null"/>.</param>
+/// <param name="Draws">Gets the draw images when captured and retained by the cache; otherwise <see langword="null"/>.</param>
 public sealed record RecognitionDetail(
     MaaRecoId Id,
     string NodeName,

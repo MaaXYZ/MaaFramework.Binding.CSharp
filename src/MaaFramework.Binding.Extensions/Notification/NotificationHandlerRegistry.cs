@@ -39,6 +39,8 @@ public sealed class NotificationHandlerRegistry
                 Controller.Action.OnSucceeded(sender, e.Details); return;
             case MaaMsg.Controller.Action.Failed:
                 Controller.Action.OnFailed(sender, e.Details); return;
+            case MaaMsg.Tasker.Task.Succeeded or MaaMsg.Tasker.Task.Failed when NotificationHandlerExtensions.IsCancelledTask(e.Details):
+                Tasker.Task.OnCancelled(sender, e.Details); return;
             case MaaMsg.Tasker.Task.Starting:
                 Tasker.Task.OnStarting(sender, e.Details); return;
             case MaaMsg.Tasker.Task.Succeeded:
@@ -81,6 +83,38 @@ public sealed class NotificationHandlerRegistry
                 Node.Action.OnSucceeded(sender, e.Details); return;
             case MaaMsg.Node.Action.Failed:
                 Node.Action.OnFailed(sender, e.Details); return;
+            case MaaMsg.Context.Task.Starting:
+                Context.Task.OnStarting(sender, e.Details); return;
+            case MaaMsg.Context.Task.Succeeded:
+                Context.Task.OnSucceeded(sender, e.Details); return;
+            case MaaMsg.Context.Task.Failed:
+                Context.Task.OnFailed(sender, e.Details); return;
+            case MaaMsg.Node.WaitFreezes.Starting:
+                Node.WaitFreezes.OnStarting(sender, e.Details); return;
+            case MaaMsg.Node.WaitFreezes.Succeeded:
+                Node.WaitFreezes.OnSucceeded(sender, e.Details); return;
+            case MaaMsg.Node.WaitFreezes.Failed:
+                Node.WaitFreezes.OnFailed(sender, e.Details); return;
+            case MaaMsg.Tasker.Task.Cancelled:
+                Tasker.Task.OnCancelled(sender, e.Details); return;
+            case MaaMsg.Context.Task.Cancelled:
+                Context.Task.OnCancelled(sender, e.Details); return;
+            case MaaMsg.Node.PipelineNode.Cancelled:
+                Node.PipelineNode.OnCancelled(sender, e.Details); return;
+            case MaaMsg.Node.RecognitionNode.Cancelled:
+                Node.RecognitionNode.OnCancelled(sender, e.Details); return;
+            case MaaMsg.Node.ActionNode.Cancelled:
+                Node.ActionNode.OnCancelled(sender, e.Details); return;
+            case MaaMsg.Node.NextList.Cancelled:
+                Node.NextList.OnCancelled(sender, e.Details); return;
+            case MaaMsg.Node.Recognition.Cancelled:
+                Node.Recognition.OnCancelled(sender, e.Details); return;
+            case MaaMsg.Node.Action.Cancelled:
+                Node.Action.OnCancelled(sender, e.Details); return;
+            case MaaMsg.Node.WaitFreezes.Cancelled:
+                Node.WaitFreezes.OnCancelled(sender, e.Details); return;
+            case MaaMsg.Node.Transition:
+                Node.OnTransition(sender, e.Details); return;
             default:
                 OnUnknown(sender, e); return;
         }
@@ -141,6 +175,31 @@ public sealed class NotificationHandlerRegistry
             public event EventHandler<TaskerTaskDetail>? Failed;
             internal void OnFailed(object? sender, string details) => Failed?.Invoke(sender, JsonSerializer.Deserialize(details,
                     NotificationDetailContext.Default.TaskerTaskDetail) ?? throw new InvalidCastException());
+            public event EventHandler<TaskerTaskDetail>? Cancelled;
+            internal void OnCancelled(object? sender, string details) => Cancelled?.Invoke(sender, JsonSerializer.Deserialize(details,
+                    NotificationDetailContext.Default.TaskerTaskDetail) ?? throw new InvalidCastException());
+        }
+
+    }
+
+    public ContextRegistry Context { get; } = new();
+    public sealed class ContextRegistry
+    {
+        public TaskRegistry Task { get; } = new();
+        public sealed class TaskRegistry
+        {
+            public event EventHandler<ContextTaskDetail>? Starting;
+            internal void OnStarting(object? sender, string details) => Starting?.Invoke(sender, JsonSerializer.Deserialize(details,
+                    NotificationDetailContext.Default.ContextTaskDetail) ?? throw new InvalidCastException());
+            public event EventHandler<ContextTaskDetail>? Succeeded;
+            internal void OnSucceeded(object? sender, string details) => Succeeded?.Invoke(sender, JsonSerializer.Deserialize(details,
+                    NotificationDetailContext.Default.ContextTaskDetail) ?? throw new InvalidCastException());
+            public event EventHandler<ContextTaskDetail>? Failed;
+            internal void OnFailed(object? sender, string details) => Failed?.Invoke(sender, JsonSerializer.Deserialize(details,
+                    NotificationDetailContext.Default.ContextTaskDetail) ?? throw new InvalidCastException());
+            public event EventHandler<ContextTaskDetail>? Cancelled;
+            internal void OnCancelled(object? sender, string details) => Cancelled?.Invoke(sender, JsonSerializer.Deserialize(details,
+                    NotificationDetailContext.Default.ContextTaskDetail) ?? throw new InvalidCastException());
         }
 
     }
@@ -148,6 +207,10 @@ public sealed class NotificationHandlerRegistry
     public NodeRegistry Node { get; } = new();
     public sealed class NodeRegistry
     {
+        public event EventHandler<NodeTransitionDetail>? Transition;
+        internal void OnTransition(object? sender, string details) => Transition?.Invoke(sender, JsonSerializer.Deserialize(details,
+                NotificationDetailContext.Default.NodeTransitionDetail) ?? throw new InvalidCastException());
+
         public PipelineNodeRegistry PipelineNode { get; } = new();
         public sealed class PipelineNodeRegistry
         {
@@ -159,6 +222,9 @@ public sealed class NotificationHandlerRegistry
                     NotificationDetailContext.Default.PipelineNodeDetail) ?? throw new InvalidCastException());
             public event EventHandler<PipelineNodeDetail>? Failed;
             internal void OnFailed(object? sender, string details) => Failed?.Invoke(sender, JsonSerializer.Deserialize(details,
+                    NotificationDetailContext.Default.PipelineNodeDetail) ?? throw new InvalidCastException());
+            public event EventHandler<PipelineNodeDetail>? Cancelled;
+            internal void OnCancelled(object? sender, string details) => Cancelled?.Invoke(sender, JsonSerializer.Deserialize(details,
                     NotificationDetailContext.Default.PipelineNodeDetail) ?? throw new InvalidCastException());
         }
 
@@ -174,6 +240,9 @@ public sealed class NotificationHandlerRegistry
             public event EventHandler<RecognitionNodeDetail>? Failed;
             internal void OnFailed(object? sender, string details) => Failed?.Invoke(sender, JsonSerializer.Deserialize(details,
                     NotificationDetailContext.Default.RecognitionNodeDetail) ?? throw new InvalidCastException());
+            public event EventHandler<RecognitionNodeDetail>? Cancelled;
+            internal void OnCancelled(object? sender, string details) => Cancelled?.Invoke(sender, JsonSerializer.Deserialize(details,
+                    NotificationDetailContext.Default.RecognitionNodeDetail) ?? throw new InvalidCastException());
         }
 
         public ActionNodeRegistry ActionNode { get; } = new();
@@ -187,6 +256,9 @@ public sealed class NotificationHandlerRegistry
                     NotificationDetailContext.Default.ActionNodeDetail) ?? throw new InvalidCastException());
             public event EventHandler<ActionNodeDetail>? Failed;
             internal void OnFailed(object? sender, string details) => Failed?.Invoke(sender, JsonSerializer.Deserialize(details,
+                    NotificationDetailContext.Default.ActionNodeDetail) ?? throw new InvalidCastException());
+            public event EventHandler<ActionNodeDetail>? Cancelled;
+            internal void OnCancelled(object? sender, string details) => Cancelled?.Invoke(sender, JsonSerializer.Deserialize(details,
                     NotificationDetailContext.Default.ActionNodeDetail) ?? throw new InvalidCastException());
         }
 
@@ -202,6 +274,9 @@ public sealed class NotificationHandlerRegistry
             public event EventHandler<NodeNextListDetail>? Failed;
             internal void OnFailed(object? sender, string details) => Failed?.Invoke(sender, JsonSerializer.Deserialize(details,
                     NotificationDetailContext.Default.NodeNextListDetail) ?? throw new InvalidCastException());
+            public event EventHandler<NodeNextListDetail>? Cancelled;
+            internal void OnCancelled(object? sender, string details) => Cancelled?.Invoke(sender, JsonSerializer.Deserialize(details,
+                    NotificationDetailContext.Default.NodeNextListDetail) ?? throw new InvalidCastException());
         }
 
         public RecognitionRegistry Recognition { get; } = new();
@@ -215,6 +290,9 @@ public sealed class NotificationHandlerRegistry
                     NotificationDetailContext.Default.NodeRecognitionDetail) ?? throw new InvalidCastException());
             public event EventHandler<NodeRecognitionDetail>? Failed;
             internal void OnFailed(object? sender, string details) => Failed?.Invoke(sender, JsonSerializer.Deserialize(details,
+                    NotificationDetailContext.Default.NodeRecognitionDetail) ?? throw new InvalidCastException());
+            public event EventHandler<NodeRecognitionDetail>? Cancelled;
+            internal void OnCancelled(object? sender, string details) => Cancelled?.Invoke(sender, JsonSerializer.Deserialize(details,
                     NotificationDetailContext.Default.NodeRecognitionDetail) ?? throw new InvalidCastException());
         }
 
@@ -230,6 +308,9 @@ public sealed class NotificationHandlerRegistry
             public event EventHandler<NodeActionDetail>? Failed;
             internal void OnFailed(object? sender, string details) => Failed?.Invoke(sender, JsonSerializer.Deserialize(details,
                     NotificationDetailContext.Default.NodeActionDetail) ?? throw new InvalidCastException());
+            public event EventHandler<NodeActionDetail>? Cancelled;
+            internal void OnCancelled(object? sender, string details) => Cancelled?.Invoke(sender, JsonSerializer.Deserialize(details,
+                    NotificationDetailContext.Default.NodeActionDetail) ?? throw new InvalidCastException());
         }
 
         public WaitFreezesRegistry WaitFreezes { get; } = new();
@@ -243,6 +324,9 @@ public sealed class NotificationHandlerRegistry
                     NotificationDetailContext.Default.NodeWaitFreezesDetail) ?? throw new InvalidCastException());
             public event EventHandler<NodeWaitFreezesDetail>? Failed;
             internal void OnFailed(object? sender, string details) => Failed?.Invoke(sender, JsonSerializer.Deserialize(details,
+                    NotificationDetailContext.Default.NodeWaitFreezesDetail) ?? throw new InvalidCastException());
+            public event EventHandler<NodeWaitFreezesDetail>? Cancelled;
+            internal void OnCancelled(object? sender, string details) => Cancelled?.Invoke(sender, JsonSerializer.Deserialize(details,
                     NotificationDetailContext.Default.NodeWaitFreezesDetail) ?? throw new InvalidCastException());
         }
 

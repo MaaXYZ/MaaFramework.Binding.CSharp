@@ -29,5 +29,8 @@ public enum ResourceOption : System.Int32
     ///     <para>value: MaaInferenceExecutionProvider, eg: 0; val_size: sizeof(MaaInferenceExecutionProvider) default value is MaaInferenceExecutionProvider_Auto</para>
     /// </remarks>
     InferenceExecutionProvider = 2,
+
+    /// <summary>Configure the optional WeChatOCR engine with a UTF-8 JSON object before loading resources.</summary>
+    WeChatOCR = 3,
 }
 

@@ -58,6 +58,7 @@ public enum Win32InputMethod : System.UInt64
     PostMessageWithCursorPos = (1 << 6),
     SendMessageWithWindowPos = (1 << 7),
     PostMessageWithWindowPos = (1 << 8),
+    Interception = (1 << 9),
     AnchoredTouch = (1 << 10),
 }
 

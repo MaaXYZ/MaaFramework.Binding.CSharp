@@ -1,4 +1,4 @@
-# Overview of Wrapper (v5.10.0) and Api ([v5.10.5](https://github.com/MaaXYZ/MaaFramework/tree/v5.10.5))
+# C# wrappers for the [MaaFramework 6.0.0 API](https://github.com/MaaXYZ/MaaFramework/tree/v6.0.0)
 
 ## Enums
 
@@ -29,6 +29,10 @@
 | MacOSScreencapMethod | `MaaMacOSScreencapMethod` |
 | MacOSInputMethod | `MaaMacOSInputMethod` |
 | MacOSPermission | `MaaMacOSPermissionEnum` |
+| IosScreencapMethods | `MaaIOSScreencapMethod` |
+| IosConnectionMethod | `MaaIOSConnectionMethod` |
+| LinuxScreencapMethod | `MaaLinuxScreencapMethod` |
+| LinuxInputMethod | `MaaLinuxInputMethod` |
 | GamepadType | `MaaGamepadType` |
 | GamepadButton | `MaaGamepadButton` |
 | GamepadTouch | `MaaGamepadTouch` |
@@ -43,6 +47,8 @@
 | MaaJob.Wait() <br> MaaTaskJob.WaitFor() | `MaaControllerWait` <br> `MaaResourceWait` <br> `MaaTaskerWait` |
 | MaaTaskJob.Tasker | *A property used to simplify design of TaskDetail.Query* |
 | MaaTaskJob.OverridePipeline() | `MaaTaskerOverridePipeline` |
+
+A stop request can end running or queued tasks with `MaaJobStatus.Cancelled` (6000). `IsDone()` includes this status. The notification registry also dispatches `Tasker.Task.Cancelled` when a terminal event carries status 6000 under a legacy event name.
 
 ## IMaaCommon
 
@@ -91,7 +97,11 @@ IMaaDisposable Derived:
 | MaaWin32Controller.ctor() | `MaaWin32ControllerCreate` <br> `MaaControllerAddSink` |
 | MaaMacOSController.ctor() | `MaaMacOSControllerCreate` <br> `MaaControllerAddSink` |
 | MaaAndroidNativeController.ctor() | `MaaAndroidNativeControllerCreate` <br> `MaaControllerAddSink` |
-| MaaCustomController.ctor() | `MaaCustomControllerCreate` <br> `MaaControllerAddSink` |
+| MaaCustomController.ctor() | `MaaCustomControllerCreateV2` <br> `MaaControllerAddSink` |
+| MaaLibraryController.ctor() | `MaaCustomControllerCreateFromLibrary` |
+| MaaLinuxController.ctor() | `MaaLinuxControllerCreate` |
+| MaaKWinController.ctor() | `MaaKWinControllerCreate` |
+| MaaIosController.ctor() | `MaaIOSControllerCreate` |
 | MaaDbgController.ctor() | `MaaDbgControllerCreate` <br> `MaaControllerAddSink` |
 | MaaReplayController.ctor() | `MaaReplayControllerCreate` <br> `MaaControllerAddSink` |
 | MaaRecordController.ctor() | `MaaRecordControllerCreate` <br> `MaaControllerAddSink` |
@@ -148,6 +158,7 @@ IMaaDisposable Derived:
 | IMaaTasker.ClearCache() | `MaaTaskerClearCache` |
 | IMaaTasker.OverridePipeline() <br> MaaTaskJob.OverridePipeline() | `MaaTaskerOverridePipeline` |
 | IMaaTasker.GetRecognitionDetail() <br> RecognitionDetail.Query() <br> NodeDetail.QueryRecognitionDetail() <br> TaskDetail.QueryRecognitionDetail() <br> MaaTaskJob.QueryRecognitionDetail() | `MaaTaskerGetRecognitionDetail` |
+| IMaaTasker.GetRecognitionImageStatus() | `MaaTaskerGetRecognitionImageStatus` |
 | IMaaTasker.GetActionDetail() <br> ActionDetail.Query() <br> NodeDetail.QueryActionDetail() <br> TaskDetail.QueryActionDetail() <br> MaaTaskJob.QueryActionDetail() | `MaaTaskerGetActionDetail` |
 | IMaaTasker.GetNodeDetail() <br> NodeDetail.Query() <br> TaskDetail.QueryNodeDetail() <br> MaaTaskJob.QueryNodeDetail() | `MaaTaskerGetNodeDetail` |
 | IMaaTasker.GetTaskDetail() <br> TaskDetail.Query() <br> MaaTaskJob.QueryTaskDetail() | `MaaTaskerGetTaskDetail` |
@@ -165,6 +176,7 @@ IMaaDisposable Derived:
 | IMaaResource.Unregister() | `MaaResourceUnregisterCustomRecognition`  <br> `MaaResourceUnregisterCustomAction` |
 | IMaaResource.Clear() | `MaaResourceClearCustomRecognition`  <br> `MaaResourceClearCustomAction` <br> `MaaResourceClear` |
 | IMaaResource.AppendBundle() | `MaaResourcePostBundle` |
+| IMaaResource.GetLoadDetail() | `MaaResourceGetLoadDetail` |
 | IMaaResource.AppendOcrModel() | `MaaResourcePostOcrModel` |
 | IMaaResource.AppendPipeline() | `MaaResourcePostPipeline` |
 | IMaaResource.AppendImage() | `MaaResourcePostImage` |
@@ -305,6 +317,9 @@ IMaaDisposable Derived:
 | --- | --- |
 | IMaaOption.SetOption() | `MaaGlobalSetOption` |
 | IMaaGlobal.LoadPlugin() | `MaaGlobalLoadPlugin` |
+| IMaaGlobal.PluginList | `MaaGlobalGetPluginList` |
+| IMaaGlobal.FlushPlugins() | `MaaGlobalFlushPlugins` |
+| IMaaGlobal.ShutdownPlugins() | `MaaGlobalShutdownPlugins` |
 
 ## MaaUtility
 
@@ -322,6 +337,9 @@ IMaaDisposable Derived:
 | IMaaToolkit.MacOS.CheckPermission() | `MaaToolkitMacOSCheckPermission` |
 | IMaaToolkit.MacOS.RequestPermission() | `MaaToolkitMacOSRequestPermission` |
 | IMaaToolkit.MacOS.RevealPermissionSettings() | `MaaToolkitMacOSRevealPermissionSettings` |
+| IMaaToolkit.IosDevice.Find() | `MaaToolkitIOSDeviceFindWithOptions` |
+| IMaaToolkit.FindGamescopeInstances() | `MaaToolkitGamescopeInstanceFindAll` |
+| IMaaToolkit.CreatePortalHelper() | `MaaToolkitPortalHelperCreate` |
 
 ## Buffers.AdbDeviceListBuffer : Buffers.MaaListBuffer : Buffers.IMaaListBuffer
 

@@ -67,5 +67,17 @@ public enum GlobalOption : System.Int32
     ///     <para>default value is 4096</para>
     /// </remarks>
     RecoImageCacheLimit = 9,
+
+    /// <summary>Cache original recognition images.</summary>
+    RecoImageRaw = 10,
+
+    /// <summary>Generate recognition annotation images.</summary>
+    RecoImageDraws = 11,
+
+    /// <summary>Maximum encoded recognition image bytes per tasker. Zero disables new image caching.</summary>
+    RecoImageCacheBytes = 12,
+
+    /// <summary>Include the effective pipeline in recognition and action notifications.</summary>
+    CaptureConfig = 13,
 }
 
