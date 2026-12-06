@@ -151,7 +151,7 @@ public interface IMaaPortalHelper : IDisposable
     /// <summary>Gets or sets the portal restore token.</summary>
     string? RestoreToken { get; set; }
 
-    /// <summary>Transfers the PipeWire file descriptor to the caller. Pass it to the controller or close it. Returns -1 before a stream is open.</summary>
+    /// <summary>Transfers the PipeWire file descriptor to the caller. Pass it to the controller or close it. Returns -1 before opening or after transfer. Create another helper for a new stream.</summary>
     int TakePipeWireFileDescriptor();
 
     /// <summary>Gets the PipeWire stream node ID.</summary>

@@ -7,6 +7,9 @@ namespace MaaFramework.Binding;
 /// <inheritdoc cref="IMaaPortalHelper"/>
 public sealed class MaaPortalHelper : MaaDisposableHandle<nint>, IMaaPortalHelper
 {
+    private readonly object _sessionLock = new();
+    private bool _transferred;
+
     /// <summary>Creates a desktop portal screen capture session.</summary>
     public MaaPortalHelper() : base(0)
     {
@@ -17,27 +20,52 @@ public sealed class MaaPortalHelper : MaaDisposableHandle<nint>, IMaaPortalHelpe
     }
 
     /// <inheritdoc/>
-    public bool OpenStream() => MaaToolkitPortalHelperOpenStream(Handle);
+    public bool OpenStream()
+    {
+        lock (_sessionLock)
+            return !_transferred && MaaToolkitPortalHelperOpenStream(Handle);
+    }
 
     /// <inheritdoc/>
     public bool Persist
     {
-        get => MaaToolkitPortalHelperGetPersist(Handle);
-        set => MaaToolkitPortalHelperSetPersist(Handle, value);
+        get { lock (_sessionLock) return MaaToolkitPortalHelperGetPersist(Handle); }
+        set { lock (_sessionLock) MaaToolkitPortalHelperSetPersist(Handle, value); }
     }
 
     /// <inheritdoc/>
     public string? RestoreToken
     {
-        get => Marshal.PtrToStringUTF8(MaaToolkitPortalHelperGetRestoreToken(Handle));
-        set => MaaToolkitPortalHelperSetRestoreToken(Handle, value ?? string.Empty);
+        get { lock (_sessionLock) return Marshal.PtrToStringUTF8(MaaToolkitPortalHelperGetRestoreToken(Handle)); }
+        set { lock (_sessionLock) MaaToolkitPortalHelperSetRestoreToken(Handle, value ?? string.Empty); }
     }
 
     /// <inheritdoc/>
-    public int TakePipeWireFileDescriptor() => MaaToolkitPortalHelperGetPipeWireFD(Handle);
+    public int TakePipeWireFileDescriptor()
+    {
+        lock (_sessionLock)
+        {
+            if (_transferred)
+                return -1;
+
+            var descriptor = MaaToolkitPortalHelperGetPipeWireFD(Handle);
+            _transferred = descriptor >= 0;
+            return descriptor;
+        }
+    }
 
     /// <inheritdoc/>
-    public uint PipeWireNodeId => MaaToolkitPortalHelperGetPipeWireNodeID(Handle);
+    public uint PipeWireNodeId
+    {
+        get { lock (_sessionLock) return MaaToolkitPortalHelperGetPipeWireNodeID(Handle); }
+    }
+
+    /// <inheritdoc/>
+    protected override void Dispose(bool disposing)
+    {
+        lock (_sessionLock)
+            base.Dispose(disposing);
+    }
 
     /// <inheritdoc/>
     protected override void ReleaseHandle(nint handle) => MaaToolkitPortalHelperDestroy(handle);

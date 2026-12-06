@@ -12,7 +12,6 @@
 
 using MaaFramework.Binding.Buffers;
 using MaaFramework.Binding.Custom;
-using System.Collections.Concurrent;
 using System.Runtime.InteropServices;
 using System.Runtime.InteropServices.Marshalling;
 
@@ -27,19 +26,13 @@ public static class MaaCustomControllerMarshaller
     internal const uint AbiVersion = 1;
     internal static MaaSize TableSize => (MaaSize)Marshal.SizeOf<Unmanaged>();
 
-    private static readonly ConcurrentDictionary<IMaaCustomController, ManagedToUnmanagedIn> s_instances = [];
+    private static readonly Dictionary<IMaaCustomController, ManagedToUnmanagedIn> s_instances = new(ReferenceEqualityComparer.Instance);
 
     /// <summary>
     ///     Releases a <see cref="IMaaCustomController"/>.
     /// </summary>
     /// <param name="managed">The <see cref="IMaaCustomController"/>.</param>
-    public static void Free(IMaaCustomController managed)
-    {
-        if (s_instances.TryGetValue(managed, out var value))
-        {
-            ManagedToUnmanagedIn.Free(value);
-        }
-    }
+    public static void Free(IMaaCustomController managed) => _ = ManagedToUnmanagedIn.Release(managed);
 
     /// <summary>
     ///     Custom marshaller to marshal a managed <see cref="IMaaCustomController"/> as an unmanaged nint.
@@ -57,7 +50,6 @@ public static class MaaCustomControllerMarshaller
         public void FromManaged(IMaaCustomController managed)
         {
             _managed = managed;
-            _delegates = new Delegates(managed);
         }
 
         /// <summary>
@@ -66,14 +58,18 @@ public static class MaaCustomControllerMarshaller
         /// <returns>An unmanaged nint.</returns>
         public MaaCustomControllerCallbacksHandle ToUnmanaged()
         {
-            _handle = GCHandle.Alloc(new Unmanaged(_delegates), GCHandleType.Pinned);
-
-            var value = s_instances.GetOrAdd(_managed, this);
-            Interlocked.Increment(ref value._delegates.Times);
-            if (value._handle != _handle)
-                _handle.Free();
-
-            return value._handle.AddrOfPinnedObject();
+            lock (s_instances)
+            {
+                if (!s_instances.TryGetValue(_managed, out var instance))
+                {
+                    _delegates = new Delegates(_managed);
+                    _handle = GCHandle.Alloc(new Unmanaged(_delegates), GCHandleType.Pinned);
+                    s_instances.Add(_managed, this);
+                    instance = this;
+                }
+                ++instance._delegates.Times;
+                return instance._handle.AddrOfPinnedObject();
+            }
         }
 
         /// <summary>
@@ -84,11 +80,16 @@ public static class MaaCustomControllerMarshaller
             // Free
         }
 
-        internal static void Free(ManagedToUnmanagedIn value)
+        internal static bool Release(IMaaCustomController managed)
         {
-            if (Interlocked.Decrement(ref value._delegates.Times) == 0 && s_instances.TryRemove(value._managed, out _))
+            lock (s_instances)
             {
-                value._handle.Free();
+                if (!s_instances.TryGetValue(managed, out var instance) || --instance._delegates.Times != 0)
+                    return false;
+
+                _ = s_instances.Remove(managed);
+                instance._handle.Free();
+                return true;
             }
         }
     }

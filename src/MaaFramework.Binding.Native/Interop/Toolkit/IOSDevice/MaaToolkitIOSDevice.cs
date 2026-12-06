@@ -17,7 +17,7 @@ using System.Runtime.InteropServices.Marshalling;
 
 namespace MaaFramework.Binding.Interop.Native;
 
-[UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+[UnmanagedFunctionPointer(CallingConvention.Winapi)]
 [return: MarshalAs(UnmanagedType.U1)]
 public delegate bool MaaToolkitIOSDeviceCancelCallback(nint userData);
 

@@ -37,6 +37,21 @@ public class Test_Framework6
     }
 
     [TestMethod]
+    public void SharedCallbacksStayAliveUntilTheLastControllerIsDisposed()
+    {
+        var api = new ImageController();
+        using var last = new MaaCustomController(api);
+        using (var first = new MaaCustomController(api))
+        {
+            Assert.AreEqual(last.Uuid, first.Uuid);
+        }
+        Assert.AreEqual(0, api.DisposeCount);
+        Assert.AreEqual(MaaJobStatus.Succeeded, last.Screencap().Wait());
+        last.Dispose();
+        Assert.AreEqual(1, api.DisposeCount);
+    }
+
+    [TestMethod]
     public void StopCancelsRunningAndQueuedTasks()
     {
         using var controller = new MaaCustomController(new ImageController());
@@ -141,6 +156,7 @@ public class Test_Framework6
         public bool Scroll(int dx, int dy) => false;
         public bool RelativeMove(int dx, int dy) => false;
         public bool Shell(string cmd, long millisecondsTimeout, IMaaStringBuffer buffer) => false;
-        public void Dispose() { /* Managed image bytes only. */ }
+        public int DisposeCount { get; private set; }
+        public void Dispose() => ++DisposeCount;
     }
 }

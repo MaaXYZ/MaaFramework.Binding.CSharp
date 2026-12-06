@@ -65,8 +65,8 @@ public class MaaCustomController : MaaController
         }
         finally
         {
-            MaaCustomControllerMarshaller.Free(_api);
-            _api.Dispose();
+            if (MaaCustomControllerMarshaller.ManagedToUnmanagedIn.Release(_api))
+                _api.Dispose();
         }
     }
 }
