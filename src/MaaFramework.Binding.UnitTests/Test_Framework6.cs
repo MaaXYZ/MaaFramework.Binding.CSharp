@@ -29,7 +29,7 @@ public class Test_Framework6
     {
         const string descriptor = """{"endpoint":"invalid","token":"fixture-token"}""";
         var error = Assert.ThrowsExactly<MaaInteroperationException>(() => new MaaIpcController(descriptor, LinkOption.None));
-        Assert.DoesNotContain("fixture-token", error.Message);
+        Assert.DoesNotContain("fixture-token", error.ToString());
     }
 
     [TestMethod]
