@@ -1,4 +1,5 @@
-﻿using System.Diagnostics.CodeAnalysis;
+﻿using MaaFramework.Binding.Interop.Native;
+using System.Diagnostics.CodeAnalysis;
 using static MaaFramework.Binding.Interop.Native.MaaController;
 
 namespace MaaFramework.Binding;
@@ -10,8 +11,9 @@ public class MaaIpcController : MaaController
     /// <param name="connection">JSON with a loopback TCP endpoint and a per-launch token. Treat it as a credential.</param>
     /// <param name="link">Whether to connect and perform the handshake on construction.</param>
     /// <param name="check">Whether to throw if the initial connection fails.</param>
+    /// <exception cref="ArgumentException">The descriptor contains a NUL character.</exception>
     public MaaIpcController([StringSyntax("Json")] string connection, LinkOption link = LinkOption.Start, CheckStatusOption check = CheckStatusOption.ThrowIfNotSucceeded)
-        : base(MaaIpcControllerCreate(connection), link, check, "IPC Provider")
+        : base(MaaIpcControllerCreate(connection.RequireNoEmbeddedNul(nameof(connection))), link, check, "IPC Provider")
     {
     }
 }
