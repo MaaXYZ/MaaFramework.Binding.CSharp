@@ -24,6 +24,8 @@
 | --- | --- |
 | AdbScreencapMethods | `MaaAdbScreencapMethod` |
 | AdbInputMethods | `MaaAdbInputMethod` |
+| HarmonyOSScreencapMethods | `MaaHarmonyOSScreencapMethod` |
+| HarmonyOSInputMethods | `MaaHarmonyOSInputMethod` |
 | Win32ScreencapMethods | `MaaWin32ScreencapMethod` |
 | Win32InputMethod | `MaaWin32InputMethod` |
 | MacOSScreencapMethod | `MaaMacOSScreencapMethod` |
@@ -102,6 +104,8 @@ IMaaDisposable Derived:
 | MaaLinuxController.ctor() | `MaaLinuxControllerCreate` |
 | MaaKWinController.ctor() | `MaaKWinControllerCreate` |
 | MaaIosController.ctor() | `MaaIOSControllerCreate` |
+| MaaHarmonyOSController.ctor() | `MaaHarmonyOSControllerCreate` |
+| MaaIpcController.ctor() | `MaaIpcControllerCreate` |
 | MaaDbgController.ctor() | `MaaDbgControllerCreate` <br> `MaaControllerAddSink` |
 | MaaReplayController.ctor() | `MaaReplayControllerCreate` <br> `MaaControllerAddSink` |
 | MaaRecordController.ctor() | `MaaRecordControllerCreate` <br> `MaaControllerAddSink` |
@@ -340,6 +344,22 @@ IMaaDisposable Derived:
 | IMaaToolkit.IosDevice.Find() | `MaaToolkitIOSDeviceFindWithOptions` |
 | IMaaToolkit.FindGamescopeInstances() | `MaaToolkitGamescopeInstanceFindAll` |
 | IMaaToolkit.CreatePortalHelper() | `MaaToolkitPortalHelperCreate` |
+| IMaaToolkit.StartWin32ChildSessionProvider() | `MaaToolkitWin32ChildSessionStartProvider` |
+| IMaaWin32ChildSession.Dispose() | `MaaToolkitWin32ChildSessionDestroy` |
+
+### Controllers added in MaaFramework 6.1
+
+Use a [MaaFramework 6.1 runtime](https://github.com/MaaXYZ/MaaFramework/tree/v6.1.0-beta.1) for `MaaHarmonyOSController`, `MaaIpcController`, and the Windows child session API. If you supply your own runtime, point `MAAFW_BINARY_PATH` to its native binaries.
+
+- HarmonyOS uses a host HDC executable. Specify the target serial if HDC sees more than one device.
+- IPC takes the connection descriptor supplied by a running Controller Provider. Treat the entire descriptor as a credential.
+- On supported Windows builds, the Toolkit can start the bundled Provider in a child desktop. Start it off the UI thread because Windows may prompt for sign-in. Keep the child session alive until its taskers and controller have been disposed.
+
+```csharp
+using var session = await Task.Run(() => MaaToolkit.Shared.StartWin32ChildSessionProvider());
+using var controller = new MaaIpcController(session.Connection);
+// Use the controller with a tasker and dispose the tasker before the controller.
+```
 
 ## Buffers.AdbDeviceListBuffer : Buffers.MaaListBuffer : Buffers.IMaaListBuffer
 

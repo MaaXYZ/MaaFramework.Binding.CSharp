@@ -9,6 +9,39 @@ namespace MaaFramework.Binding.UnitTests;
 public class Test_Framework6
 {
     [TestMethod]
+    public void HarmonyOSControllerCanBeCreatedWithoutConnecting()
+    {
+        using var controller = new MaaHarmonyOSController("hdc", link: LinkOption.None);
+        Assert.IsFalse(controller.IsConnected);
+        _ = Assert.ThrowsExactly<MaaInteroperationException>(() =>
+            new MaaHarmonyOSController("hdc", configJson: "[]", link: LinkOption.None));
+    }
+
+    [TestMethod]
+    public void IpcControllerCanBeCreatedWithoutConnecting()
+    {
+        using var controller = new MaaIpcController("""{"endpoint":"tcp://127.0.0.1:12345","token":"test"}""", LinkOption.None);
+        Assert.IsFalse(controller.IsConnected);
+    }
+
+    [TestMethod]
+    public void IpcControllerRejectsInvalidConnectionWithoutDisclosingToken()
+    {
+        const string descriptor = """{"endpoint":"invalid","token":"fixture-token"}""";
+        var error = Assert.ThrowsExactly<MaaInteroperationException>(() => new MaaIpcController(descriptor, LinkOption.None));
+        Assert.DoesNotContain("fixture-token", error.Message);
+    }
+
+    [TestMethod]
+    public void Win32ChildSessionProviderFailsOnUnsupportedPlatform()
+    {
+        if (OperatingSystem.IsWindows())
+            Assert.Inconclusive("This test exercises the native stub on non-Windows platforms.");
+
+        _ = Assert.ThrowsExactly<MaaInteroperationException>(() => MaaToolkit.Shared.StartWin32ChildSessionProvider());
+    }
+
+    [TestMethod]
     public void LoadDetailReportsMissingPath()
     {
         using var resource = new MaaResource();
