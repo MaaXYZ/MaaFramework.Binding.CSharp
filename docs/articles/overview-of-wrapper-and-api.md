@@ -1,4 +1,4 @@
-# C# wrappers for the [MaaFramework 6.0.0 API](https://github.com/MaaXYZ/MaaFramework/tree/v6.0.0)
+# C# wrappers for the [MaaFramework 6.1.0-beta.1 API](https://github.com/MaaXYZ/MaaFramework/tree/v6.1.0-beta.1)
 
 ## Enums
 

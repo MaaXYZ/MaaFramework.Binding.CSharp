@@ -4,16 +4,16 @@
     "net7.0": {
       "Maa.Framework.Runtimes": {
         "type": "Direct",
-        "requested": "[6.0.0, )",
-        "resolved": "6.0.0",
-        "contentHash": "ENzquJE5nv/PB/w/tDb1ZIuclvy1dvDDKIfooL8OwnU1WMkaMBiejkBHlDGh3B8niejUMiZyduodXENukyPqbA==",
+        "requested": "[6.1.0-beta.1, )",
+        "resolved": "6.1.0-beta.1",
+        "contentHash": "Ibi5L4Qh9+jRbV2GqMMFU5jJV0oE/1Ca7/+Q8or/Kc9aOWNH+7oUEIbmIvBOd05qnFMhZIQTiWvlHvgQaH7PdQ==",
         "dependencies": {
-          "Maa.Framework.Runtime.linux-arm64": "6.0.0",
-          "Maa.Framework.Runtime.linux-x64": "6.0.0",
-          "Maa.Framework.Runtime.osx-arm64": "6.0.0",
-          "Maa.Framework.Runtime.osx-x64": "6.0.0",
-          "Maa.Framework.Runtime.win-arm64": "6.0.0",
-          "Maa.Framework.Runtime.win-x64": "6.0.0"
+          "Maa.Framework.Runtime.linux-arm64": "6.1.0-beta.1",
+          "Maa.Framework.Runtime.linux-x64": "6.1.0-beta.1",
+          "Maa.Framework.Runtime.osx-arm64": "6.1.0-beta.1",
+          "Maa.Framework.Runtime.osx-x64": "6.1.0-beta.1",
+          "Maa.Framework.Runtime.win-arm64": "6.1.0-beta.1",
+          "Maa.Framework.Runtime.win-x64": "6.1.0-beta.1"
         }
       },
       "SonarAnalyzer.CSharp": {
@@ -24,33 +24,33 @@
       },
       "Maa.Framework.Runtime.linux-arm64": {
         "type": "Transitive",
-        "resolved": "6.0.0",
-        "contentHash": "lDGYmvfV7KRcBQH8/2W5EPtMrlefgjlc+U9p1LlVxdLqN8oxAB3WdGcdlcoR3nmn3C29y7aZODeOrxNoQF2LMQ=="
+        "resolved": "6.1.0-beta.1",
+        "contentHash": "upVJc11ktZ97eHK13QH5MzxotAeeRcMe4xk7RcEx+KKcABniZ9vAnJO+QXkmL8PoRbkuTmYxeW/uUvK02pk87Q=="
       },
       "Maa.Framework.Runtime.linux-x64": {
         "type": "Transitive",
-        "resolved": "6.0.0",
-        "contentHash": "4kAdImrvs7BOoFOagyxoKegowsGqC3I7WV882YnHqEn+78tXcolHErbPalA5OZndZ1LZkNwk04aPJ7bX9g/sbg=="
+        "resolved": "6.1.0-beta.1",
+        "contentHash": "F9Y/7dwXsSbsWBYzH6J//4i/i1EqnBr2N/+2zcnxhiTZnJYny6qCMQfo7y689VA1zFZGkm2R8RuM2Zk8S6IilA=="
       },
       "Maa.Framework.Runtime.osx-arm64": {
         "type": "Transitive",
-        "resolved": "6.0.0",
-        "contentHash": "s+Tx4dONiAYDiwbkm3guQaKpCVSAK4aRuAatx2bxa3bjOaDbjCDTZxykYEp86GfAFL2ylqm2Q4Q4D3pmxFRpDg=="
+        "resolved": "6.1.0-beta.1",
+        "contentHash": "SKGk+sYxL8ZkYOxs/PP+JPs0th17NoChXkJli8Xisfc/k/UDfZLfyzRzzFldmtWqmvyF1ui6elkjd0a16xjMKw=="
       },
       "Maa.Framework.Runtime.osx-x64": {
         "type": "Transitive",
-        "resolved": "6.0.0",
-        "contentHash": "3IHh7Rc8aFxEZCeWqiAujS/KXxArfBZ+0XAOd5oPTfUg1qmfUyMVeSlZiONJVgRbQVItTal9CQrNXF+HT9TvJw=="
+        "resolved": "6.1.0-beta.1",
+        "contentHash": "C8683/ir7Cnzd6xQ1mW5gHgFksHGdjU8i5JgaHJc2FW1v8ttrdrA9a4lDuxKc0bM9jdJB2AkKkS0eTgniTpBgw=="
       },
       "Maa.Framework.Runtime.win-arm64": {
         "type": "Transitive",
-        "resolved": "6.0.0",
-        "contentHash": "Efu3IUMRPOwoV7tNFeIgn2yzll9rt6lTQs5R2IKQ6CouAwAxeZYN/xsENItwnKMHLmHQ1WNe/qE0WLVpAJpS1g=="
+        "resolved": "6.1.0-beta.1",
+        "contentHash": "v3ycpaFcLxjJkt2vsBsYbgMX9Y4b+bHzPVUujKk+MzZD9r2dWWcWhgGCXvMiKnNuh/C4cnlYL4w+U+Hy5znVDw=="
       },
       "Maa.Framework.Runtime.win-x64": {
         "type": "Transitive",
-        "resolved": "6.0.0",
-        "contentHash": "CaFxzzF7eNj8t2sowJM2ov4DwxkCeEy6WMf8Mg1ZNWf3YA7n5jGQftUjCVXgBj1XXqDIpEqjk+KQDIOuKktzPg=="
+        "resolved": "6.1.0-beta.1",
+        "contentHash": "Jsaph7h+bJXYcohUDsOZzt8dFu5fA31aItHeYZFLv9X8u8VXNHiLeIRh8yfKCTilq/vxx0EHsWPGDIrNHiEElg=="
       },
       "Maa.Framework.Binding": {
         "type": "Project"
@@ -78,16 +78,16 @@
     "net9.0": {
       "Maa.Framework.Runtimes": {
         "type": "Direct",
-        "requested": "[6.0.0, )",
-        "resolved": "6.0.0",
-        "contentHash": "ENzquJE5nv/PB/w/tDb1ZIuclvy1dvDDKIfooL8OwnU1WMkaMBiejkBHlDGh3B8niejUMiZyduodXENukyPqbA==",
+        "requested": "[6.1.0-beta.1, )",
+        "resolved": "6.1.0-beta.1",
+        "contentHash": "Ibi5L4Qh9+jRbV2GqMMFU5jJV0oE/1Ca7/+Q8or/Kc9aOWNH+7oUEIbmIvBOd05qnFMhZIQTiWvlHvgQaH7PdQ==",
         "dependencies": {
-          "Maa.Framework.Runtime.linux-arm64": "6.0.0",
-          "Maa.Framework.Runtime.linux-x64": "6.0.0",
-          "Maa.Framework.Runtime.osx-arm64": "6.0.0",
-          "Maa.Framework.Runtime.osx-x64": "6.0.0",
-          "Maa.Framework.Runtime.win-arm64": "6.0.0",
-          "Maa.Framework.Runtime.win-x64": "6.0.0"
+          "Maa.Framework.Runtime.linux-arm64": "6.1.0-beta.1",
+          "Maa.Framework.Runtime.linux-x64": "6.1.0-beta.1",
+          "Maa.Framework.Runtime.osx-arm64": "6.1.0-beta.1",
+          "Maa.Framework.Runtime.osx-x64": "6.1.0-beta.1",
+          "Maa.Framework.Runtime.win-arm64": "6.1.0-beta.1",
+          "Maa.Framework.Runtime.win-x64": "6.1.0-beta.1"
         }
       },
       "SonarAnalyzer.CSharp": {
@@ -98,33 +98,33 @@
       },
       "Maa.Framework.Runtime.linux-arm64": {
         "type": "Transitive",
-        "resolved": "6.0.0",
-        "contentHash": "lDGYmvfV7KRcBQH8/2W5EPtMrlefgjlc+U9p1LlVxdLqN8oxAB3WdGcdlcoR3nmn3C29y7aZODeOrxNoQF2LMQ=="
+        "resolved": "6.1.0-beta.1",
+        "contentHash": "upVJc11ktZ97eHK13QH5MzxotAeeRcMe4xk7RcEx+KKcABniZ9vAnJO+QXkmL8PoRbkuTmYxeW/uUvK02pk87Q=="
       },
       "Maa.Framework.Runtime.linux-x64": {
         "type": "Transitive",
-        "resolved": "6.0.0",
-        "contentHash": "4kAdImrvs7BOoFOagyxoKegowsGqC3I7WV882YnHqEn+78tXcolHErbPalA5OZndZ1LZkNwk04aPJ7bX9g/sbg=="
+        "resolved": "6.1.0-beta.1",
+        "contentHash": "F9Y/7dwXsSbsWBYzH6J//4i/i1EqnBr2N/+2zcnxhiTZnJYny6qCMQfo7y689VA1zFZGkm2R8RuM2Zk8S6IilA=="
       },
       "Maa.Framework.Runtime.osx-arm64": {
         "type": "Transitive",
-        "resolved": "6.0.0",
-        "contentHash": "s+Tx4dONiAYDiwbkm3guQaKpCVSAK4aRuAatx2bxa3bjOaDbjCDTZxykYEp86GfAFL2ylqm2Q4Q4D3pmxFRpDg=="
+        "resolved": "6.1.0-beta.1",
+        "contentHash": "SKGk+sYxL8ZkYOxs/PP+JPs0th17NoChXkJli8Xisfc/k/UDfZLfyzRzzFldmtWqmvyF1ui6elkjd0a16xjMKw=="
       },
       "Maa.Framework.Runtime.osx-x64": {
         "type": "Transitive",
-        "resolved": "6.0.0",
-        "contentHash": "3IHh7Rc8aFxEZCeWqiAujS/KXxArfBZ+0XAOd5oPTfUg1qmfUyMVeSlZiONJVgRbQVItTal9CQrNXF+HT9TvJw=="
+        "resolved": "6.1.0-beta.1",
+        "contentHash": "C8683/ir7Cnzd6xQ1mW5gHgFksHGdjU8i5JgaHJc2FW1v8ttrdrA9a4lDuxKc0bM9jdJB2AkKkS0eTgniTpBgw=="
       },
       "Maa.Framework.Runtime.win-arm64": {
         "type": "Transitive",
-        "resolved": "6.0.0",
-        "contentHash": "Efu3IUMRPOwoV7tNFeIgn2yzll9rt6lTQs5R2IKQ6CouAwAxeZYN/xsENItwnKMHLmHQ1WNe/qE0WLVpAJpS1g=="
+        "resolved": "6.1.0-beta.1",
+        "contentHash": "v3ycpaFcLxjJkt2vsBsYbgMX9Y4b+bHzPVUujKk+MzZD9r2dWWcWhgGCXvMiKnNuh/C4cnlYL4w+U+Hy5znVDw=="
       },
       "Maa.Framework.Runtime.win-x64": {
         "type": "Transitive",
-        "resolved": "6.0.0",
-        "contentHash": "CaFxzzF7eNj8t2sowJM2ov4DwxkCeEy6WMf8Mg1ZNWf3YA7n5jGQftUjCVXgBj1XXqDIpEqjk+KQDIOuKktzPg=="
+        "resolved": "6.1.0-beta.1",
+        "contentHash": "Jsaph7h+bJXYcohUDsOZzt8dFu5fA31aItHeYZFLv9X8u8VXNHiLeIRh8yfKCTilq/vxx0EHsWPGDIrNHiEElg=="
       },
       "Maa.Framework.Binding": {
         "type": "Project"
