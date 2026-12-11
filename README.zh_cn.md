@@ -32,6 +32,8 @@ _💫 一个通用的互操作 API 封装 💫_
 
 - 架构支持：x64, arm64
 
+在 macOS 上，`MacOSInputMethod.Gesture` 可对原生 iOS 应用发送实验性单触点手势，无需 PlayCover。此模式需要 MaaFramework 6.1.0-beta.2 或更新的运行时。[上游控制方式说明](https://github.com/MaaXYZ/MaaFramework/blob/v6.1.0-beta.2/docs/zh_cn/2.4-控制方式说明.md#macos-input)
+
 ### 依赖项
 
 `MaaFramework.Binding.CSharp` 的必需依赖项：

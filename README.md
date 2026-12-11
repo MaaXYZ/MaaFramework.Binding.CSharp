@@ -32,6 +32,8 @@ Your system must meet minimum requirements to use `MaaFramework.Binding.CSharp`.
 
 - Architecture: x64, arm64
 
+On macOS, `MacOSInputMethod.Gesture` provides experimental single-contact input for native iOS apps without PlayCover. It requires a MaaFramework 6.1.0-beta.2 or later runtime. [Upstream control methods](https://github.com/MaaXYZ/MaaFramework/blob/v6.1.0-beta.2/docs/en_us/2.4-ControlMethods.md#macos-input)
+
 ### Dependencies
 
 Required dependencies for `MaaFramework.Binding.CSharp`:

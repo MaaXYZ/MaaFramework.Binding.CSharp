@@ -30,7 +30,7 @@ public class MaaMacOSController : MaaController
     /// <param name="check">Checks LinkStart().Wait() status if <see cref="CheckStatusOption.ThrowIfNotSucceeded"/>; otherwise, not check.</param>
     /// <remarks>
     ///     Wrapper of <see cref="MaaMacOSControllerCreate"/>.
-    ///     <para>This controller is designed for native macOS applications.</para>
+    ///     <para>For native iOS apps running on macOS, use the experimental <see cref="MacOSInputMethod.Gesture"/> mode with a MaaFramework 6.1.0-beta.2 or later runtime.</para>
     ///     <para>Requires Screen Recording permission for screencap.</para>
     ///     <para>Input simulation requires Accessibility permission.</para>
     ///     <para>Some features are not supported: start_app, stop_app, scroll.</para>

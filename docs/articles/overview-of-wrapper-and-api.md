@@ -347,6 +347,14 @@ IMaaDisposable Derived:
 | IMaaToolkit.StartWin32ChildSessionProvider() | `MaaToolkitWin32ChildSessionStartProvider` |
 | IMaaWin32ChildSession.Dispose() | `MaaToolkitWin32ChildSessionDestroy` |
 
+### Experimental gestures for iOS apps running on macOS
+
+Pass `MacOSInputMethod.Gesture` to `MaaMacOSController` with a MaaFramework 6.1.0-beta.2 or later native runtime. If the packaged runtime is older, set `MAAFW_BINARY_PATH` to the directory containing the newer native binaries. Use the target app’s window ID, grant Accessibility permission, and grant Screen Recording permission if capturing the window. This mode does not require PlayCover and only supports contact 0. See the [MaaFramework control methods](https://github.com/MaaXYZ/MaaFramework/blob/v6.1.0-beta.2/docs/en_us/2.4-ControlMethods.md#macos-input) for the gesture limitations.
+
+```csharp
+using var controller = new MaaMacOSController(windowId, MacOSScreencapMethod.ScreenCaptureKit, MacOSInputMethod.Gesture);
+```
+
 ### Controllers added in MaaFramework 6.1
 
 Use a [MaaFramework 6.1 runtime](https://github.com/MaaXYZ/MaaFramework/tree/v6.1.0-beta.1) for `MaaHarmonyOSController`, `MaaIpcController`, and the Windows child session API. If you supply your own runtime, point `MAAFW_BINARY_PATH` to its native binaries.
