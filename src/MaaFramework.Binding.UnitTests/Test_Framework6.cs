@@ -9,6 +9,10 @@ namespace MaaFramework.Binding.UnitTests;
 public class Test_Framework6
 {
     [TestMethod]
+    public void MacOSGestureInputMatchesNativeValue()
+        => Assert.AreEqual(4UL, (ulong)MacOSInputMethod.Gesture);
+
+    [TestMethod]
     public void HarmonyOSControllerCanBeCreatedWithoutConnecting()
     {
         using var controller = new MaaHarmonyOSController("hdc", link: LinkOption.None);

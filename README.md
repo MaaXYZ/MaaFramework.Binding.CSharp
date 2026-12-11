@@ -4,7 +4,7 @@
 
 # MaaFramework.Binding.CSharp
 
-_✨ C# Binding for [MaaFramework](https://github.com/MaaXYZ/MaaFramework/tree/v6.1.0-beta.1) ✨_
+_✨ C# Binding for [MaaFramework](https://github.com/MaaXYZ/MaaFramework/tree/v6.1.0-beta.2) ✨_
 
 _💫 A universal interop API wrapper 💫_
 
@@ -32,6 +32,8 @@ Your system must meet minimum requirements to use `MaaFramework.Binding.CSharp`.
 
 - Architecture: x64, arm64
 
+On macOS, `MacOSInputMethod.Gesture` provides experimental single-contact input for native iOS apps without PlayCover. It requires a MaaFramework 6.1.0-beta.2 or later runtime. [Upstream control methods](https://github.com/MaaXYZ/MaaFramework/blob/v6.1.0-beta.2/docs/en_us/2.4-ControlMethods.md#macos-input)
+
 ### Dependencies
 
 Required dependencies for `MaaFramework.Binding.CSharp`:
@@ -42,7 +44,7 @@ Required dependencies for `MaaFramework.Binding.CSharp`:
 
 ### Resource Setup
 
-Refer to MaaFramework docs: [English](https://github.com/MaaXYZ/MaaFramework/blob/v6.1.0-beta.1/docs/en_us/1.1-QuickStarted.md#prepare-resource-files) | [简体中文](https://github.com/MaaXYZ/MaaFramework/blob/v6.1.0-beta.1/docs/zh_cn/1.1-快速开始.md#准备资源文件)
+Refer to MaaFramework docs: [English](https://github.com/MaaXYZ/MaaFramework/blob/v6.1.0-beta.2/docs/en_us/1.1-QuickStarted.md#prepare-resource-files) | [简体中文](https://github.com/MaaXYZ/MaaFramework/blob/v6.1.0-beta.2/docs/zh_cn/1.1-快速开始.md#准备资源文件)
 
 See [SampleResource](./src/MaaFramework.Binding.UnitTests/SampleResource) for implementation.
 

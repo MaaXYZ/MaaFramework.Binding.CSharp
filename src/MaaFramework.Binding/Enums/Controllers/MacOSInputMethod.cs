@@ -21,6 +21,7 @@ namespace MaaFramework.Binding;
 /// <br/>|-----------------|--------------------------------------------------------------------------------------------------------------------|
 /// <br/>| GlobalEvent     | Injects into the global HID event stream via CGEventPost(kCGHIDEventTap), dispatched by the OS to the front window |
 /// <br/>| PostToPid       | Directly send to target process using CGEventPostToPid                                                             |
+/// <br/>| Gesture         | Posts SkyLight gesture events to native iOS apps in the background (experimental, contact 0 only)                 |
 /// </code>
 /// 
 /// </summary>
@@ -29,4 +30,5 @@ public enum MacOSInputMethod : System.UInt64
     None = 0,
     GlobalEvent = 1,
     PostToPid = (1 << 1),
+    Gesture = (1 << 2),
 }
