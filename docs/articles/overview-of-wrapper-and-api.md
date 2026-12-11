@@ -1,4 +1,4 @@
-# C# wrappers for the [MaaFramework 6.1.0-beta.1 API](https://github.com/MaaXYZ/MaaFramework/tree/v6.1.0-beta.1)
+# C# wrappers for the [MaaFramework 6.1.0-beta.2 API](https://github.com/MaaXYZ/MaaFramework/tree/v6.1.0-beta.2)
 
 ## Enums
 
@@ -357,7 +357,7 @@ using var controller = new MaaMacOSController(windowId, MacOSScreencapMethod.Scr
 
 ### Controllers added in MaaFramework 6.1
 
-Use a [MaaFramework 6.1 runtime](https://github.com/MaaXYZ/MaaFramework/tree/v6.1.0-beta.1) for `MaaHarmonyOSController`, `MaaIpcController`, and the Windows child session API. If you supply your own runtime, point `MAAFW_BINARY_PATH` to its native binaries.
+Use a [MaaFramework 6.1 runtime](https://github.com/MaaXYZ/MaaFramework/tree/v6.1.0-beta.2) for `MaaHarmonyOSController`, `MaaIpcController`, and the Windows child session API. If you supply your own runtime, point `MAAFW_BINARY_PATH` to its native binaries.
 
 - HarmonyOS uses a host HDC executable. Specify the target serial if HDC sees more than one device.
 - IPC takes the connection descriptor supplied by a running Controller Provider. Treat the entire descriptor as a credential. The constructor connects and waits by default. If you use `LinkOption.None`, call `LinkStart().Wait()` and check the status before using the controller.
