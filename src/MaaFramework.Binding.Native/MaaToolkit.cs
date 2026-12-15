@@ -164,6 +164,54 @@ public class MaaToolkit : IMaaToolkit
     }
 
     /// <inheritdoc/>
+    public IReadOnlyList<HarmonyOSDeviceInfo> FindHarmonyOSDevices(string? hdcPath = null)
+    {
+        var list = MaaToolkitHarmonyOSDeviceListCreate();
+        MaaInteroperationException.ThrowIf(list == 0);
+        try
+        {
+            _ = hdcPath is null
+                ? MaaToolkitHarmonyOSDeviceFind(list).ThrowIfFalse()
+                : MaaToolkitHarmonyOSDeviceFindSpecified(hdcPath.RequireNoEmbeddedNul(nameof(hdcPath)), list).ThrowIfFalse();
+            var devices = new HarmonyOSDeviceInfo[checked((int)MaaToolkitHarmonyOSDeviceListSize(list))];
+            for (var i = 0; i < devices.Length; ++i)
+            {
+                var device = MaaToolkitHarmonyOSDeviceListAt(list, (MaaSize)i);
+                devices[i] = new HarmonyOSDeviceInfo(MaaToolkitHarmonyOSDeviceGetName(device), MaaToolkitHarmonyOSDeviceGetHdcPath(device),
+                    MaaToolkitHarmonyOSDeviceGetHdcSerial(device), MaaToolkitHarmonyOSDeviceGetScreencapMethods(device),
+                    MaaToolkitHarmonyOSDeviceGetInputMethods(device), MaaToolkitHarmonyOSDeviceGetConfig(device));
+            }
+            return devices;
+        }
+        finally
+        {
+            MaaToolkitHarmonyOSDeviceListDestroy(list);
+        }
+    }
+
+    /// <inheritdoc/>
+    public IReadOnlyList<BrowserPageInfo> FindBrowserPages(BrowserConnection? connection = null)
+    {
+        var list = MaaToolkitBrowserPageListCreate();
+        MaaInteroperationException.ThrowIf(list == 0);
+        try
+        {
+            _ = BrowserConnectionNative.Invoke(connection ?? new BrowserConnection(), native => MaaToolkitBrowserPageFindAll(native, list)).ThrowIfFalse();
+            var pages = new BrowserPageInfo[checked((int)MaaToolkitBrowserPageListSize(list))];
+            for (var i = 0; i < pages.Length; ++i)
+            {
+                var page = MaaToolkitBrowserPageListAt(list, (MaaSize)i);
+                pages[i] = new BrowserPageInfo(MaaToolkitBrowserPageGetTargetId(page), MaaToolkitBrowserPageGetTitle(page), new Uri(MaaToolkitBrowserPageGetUrl(page)));
+            }
+            return pages;
+        }
+        finally
+        {
+            MaaToolkitBrowserPageListDestroy(list);
+        }
+    }
+
+    /// <inheritdoc/>
     public IReadOnlyList<GamescopeInstanceInfo> FindGamescopeInstances()
     {
         var list = MaaToolkitGamescopeInstanceListCreate();
