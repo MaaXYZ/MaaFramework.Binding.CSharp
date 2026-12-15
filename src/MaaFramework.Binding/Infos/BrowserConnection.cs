@@ -12,5 +12,7 @@
 public sealed record BrowserConnection(BrowserConnectionMode Mode = BrowserConnectionMode.Attach, string? UserDataDir = null,
     string? Endpoint = null, Uri? Url = null, string? Executable = null, bool Headless = false, int Width = 0, int Height = 0);
 
-/// <summary>An HTTP(S) page available to an attached browser controller.</summary>
-public sealed record BrowserPageInfo(string TargetId, string Title, Uri Url);
+#pragma warning disable CA1054, CA1056 // CDP can return URLs longer than System.Uri supports.
+/// <summary>An HTTP(S) page with its original URL as reported by the browser.</summary>
+public sealed record BrowserPageInfo(string TargetId, string Title, string Url);
+#pragma warning restore CA1054, CA1056

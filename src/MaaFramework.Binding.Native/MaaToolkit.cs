@@ -201,7 +201,7 @@ public class MaaToolkit : IMaaToolkit
             for (var i = 0; i < pages.Length; ++i)
             {
                 var page = MaaToolkitBrowserPageListAt(list, (MaaSize)i);
-                pages[i] = new BrowserPageInfo(MaaToolkitBrowserPageGetTargetId(page), MaaToolkitBrowserPageGetTitle(page), new Uri(MaaToolkitBrowserPageGetUrl(page)));
+                pages[i] = new BrowserPageInfo(MaaToolkitBrowserPageGetTargetId(page), MaaToolkitBrowserPageGetTitle(page), MaaToolkitBrowserPageGetUrl(page));
             }
             return pages;
         }

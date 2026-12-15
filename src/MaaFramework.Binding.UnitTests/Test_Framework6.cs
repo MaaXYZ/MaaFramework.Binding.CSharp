@@ -24,6 +24,14 @@ public class Test_Framework6
     }
 
     [TestMethod]
+    public void BrowserPagePreservesLongUrls()
+    {
+        var url = "https://example.org/#" + new string('a', 70_000);
+        var page = new BrowserPageInfo("tab", "Long URL", url);
+        Assert.AreEqual(url, page.Url);
+    }
+
+    [TestMethod]
     public void DiscoveryRejectsInvalidArguments()
     {
         _ = Assert.ThrowsExactly<ArgumentException>(() => MaaToolkit.Shared.FindHarmonyOSDevices("hdc\0ignored"));
