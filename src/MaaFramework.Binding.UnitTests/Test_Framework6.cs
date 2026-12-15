@@ -13,6 +13,34 @@ public class Test_Framework6
         => Assert.AreEqual(4UL, (ulong)MacOSInputMethod.Gesture);
 
     [TestMethod]
+    public void BrowserLaunchDoesNotStartUntilConnected()
+    {
+        var launch = new BrowserConnection(BrowserConnectionMode.Launch, Url: new Uri("https://example.org"), Headless: true, Width: 800, Height: 600);
+        using var controller = new MaaBrowserController("", launch, BrowserInputMethod.Touch, LinkOption.None);
+        Assert.IsFalse(controller.IsConnected);
+        _ = Assert.ThrowsExactly<MaaInteroperationException>(() => new MaaBrowserController("tab", launch, link: LinkOption.None));
+        _ = Assert.ThrowsExactly<MaaInteroperationException>(() => new MaaBrowserController("", launch with { Height = 0 }, link: LinkOption.None));
+        _ = Assert.ThrowsExactly<MaaInteroperationException>(() => MaaToolkit.Shared.FindBrowserPages(launch));
+    }
+
+    [TestMethod]
+    public void BrowserPagePreservesLongUrls()
+    {
+        var url = "https://example.org/#" + new string('a', 70_000);
+        var page = new BrowserPageInfo("tab", "Long URL", url);
+        Assert.AreEqual(url, page.Url);
+    }
+
+    [TestMethod]
+    public void DiscoveryRejectsInvalidArguments()
+    {
+        _ = Assert.ThrowsExactly<ArgumentException>(() => MaaToolkit.Shared.FindHarmonyOSDevices("hdc\0ignored"));
+        _ = Assert.ThrowsExactly<MaaInteroperationException>(() => MaaToolkit.Shared.FindHarmonyOSDevices(Path.Combine(Path.GetTempPath(), "missing-hdc")));
+        var connection = new BrowserConnection(BrowserConnectionMode.Endpoint, Endpoint: "http://localhost\0ignored");
+        _ = Assert.ThrowsExactly<ArgumentException>(() => MaaToolkit.Shared.FindBrowserPages(connection));
+    }
+
+    [TestMethod]
     public void HarmonyOSControllerCanBeCreatedWithoutConnecting()
     {
         using var controller = new MaaHarmonyOSController("hdc", link: LinkOption.None);

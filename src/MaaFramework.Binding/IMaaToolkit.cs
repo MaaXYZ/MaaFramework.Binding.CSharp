@@ -31,6 +31,12 @@ public interface IMaaToolkit
     /// <summary>Discovers iOS devices over USB and Wi-Fi.</summary>
     IMaaToolkitIosDevice IosDevice => throw new NotSupportedException();
 
+    /// <summary>Finds online HarmonyOS devices using the specified HDC executable or automatic discovery.</summary>
+    IReadOnlyList<HarmonyOSDeviceInfo> FindHarmonyOSDevices(string? hdcPath = null) => throw new NotSupportedException();
+
+    /// <summary>Lists HTTP(S) tabs for Attach or Endpoint. Chrome may prompt for approval.</summary>
+    IReadOnlyList<BrowserPageInfo> FindBrowserPages(BrowserConnection? connection = null) => throw new NotSupportedException();
+
     /// <summary>Finds local Gamescope instances.</summary>
     IReadOnlyList<GamescopeInstanceInfo> FindGamescopeInstances() => throw new NotSupportedException();
 

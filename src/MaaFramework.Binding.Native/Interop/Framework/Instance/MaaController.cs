@@ -20,6 +20,9 @@ namespace MaaFramework.Binding.Interop.Native;
 public static partial class MaaController
 {
     [LibraryImport("MaaFramework", StringMarshalling = StringMarshalling.Utf8)]
+    internal static partial MaaControllerHandle MaaBrowserControllerCreate(string targetId, nint connection, BrowserInputMethod inputMethod);
+
+    [LibraryImport("MaaFramework", StringMarshalling = StringMarshalling.Utf8)]
     public static partial MaaControllerHandle MaaHarmonyOSControllerCreate(string hdcPath, string serial, HarmonyOSScreencapMethods screencapMethods, HarmonyOSInputMethods inputMethods, string config, string agentPath);
 
     [LibraryImport("MaaFramework", StringMarshalling = StringMarshalling.Utf8)]

@@ -4,7 +4,7 @@
 
 # MaaFramework.Binding.CSharp
 
-_✨ [MaaFramework](https://github.com/MaaXYZ/MaaFramework/tree/v6.1.0-beta.2) 的 C# 绑定 ✨_
+_✨ [MaaFramework](https://github.com/MaaXYZ/MaaFramework/tree/v6.1.0-rc.1) 的 C# 绑定 ✨_
 
 _💫 一个通用的互操作 API 封装 💫_
 
@@ -32,7 +32,9 @@ _💫 一个通用的互操作 API 封装 💫_
 
 - 架构支持：x64, arm64
 
-在 macOS 上，`MacOSInputMethod.Gesture` 可对原生 iOS 应用发送实验性单触点手势，无需 PlayCover。此模式需要 MaaFramework 6.1.0-beta.2 或更新的运行时。[上游控制方式说明](https://github.com/MaaXYZ/MaaFramework/blob/v6.1.0-beta.2/docs/zh_cn/2.4-控制方式说明.md#macos-input)
+在 macOS 上，`MacOSInputMethod.Gesture` 可对原生 iOS 应用发送实验性单触点手势，无需 PlayCover。此模式需要 MaaFramework 6.1.0-beta.2 或更新的运行时。[上游控制方式说明](https://github.com/MaaXYZ/MaaFramework/blob/v6.1.0-rc.1/docs/zh_cn/2.4-控制方式说明.md#macos-input)
+
+通过 `MaaToolkit.Shared.FindHarmonyOSDevices()` 枚举 HDC 设备。连接 Chromium 时，向 `FindBrowserPages` 和 `MaaBrowserController` 传入同一个 `BrowserConnection`。使用 Launch 时将目标 ID 留空。这些接口需要 v6.1.0-rc.1 或更新版本。若运行时包较旧，可将 `MAAFW_BINARY_PATH` 指向新版原生库目录。
 
 ### 依赖项
 
@@ -44,7 +46,7 @@ _💫 一个通用的互操作 API 封装 💫_
 
 ### 资源准备
 
-参考 MaaFramework 文档：[English](https://github.com/MaaXYZ/MaaFramework/blob/v6.1.0-beta.2/docs/en_us/1.1-QuickStarted.md#prepare-resource-files) | [简体中文](https://github.com/MaaXYZ/MaaFramework/blob/v6.1.0-beta.2/docs/zh_cn/1.1-快速开始.md#准备资源文件)
+参考 MaaFramework 文档：[English](https://github.com/MaaXYZ/MaaFramework/blob/v6.1.0-rc.1/docs/en_us/1.1-QuickStarted.md#prepare-resource-files) | [简体中文](https://github.com/MaaXYZ/MaaFramework/blob/v6.1.0-rc.1/docs/zh_cn/1.1-快速开始.md#准备资源文件)
 
 实现示例可查看 [SampleResource](./src/MaaFramework.Binding.UnitTests/SampleResource)。
 
