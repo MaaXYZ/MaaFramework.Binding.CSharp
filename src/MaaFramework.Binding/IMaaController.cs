@@ -84,19 +84,23 @@ public interface IMaaController : IMaaCommon, IMaaOption<ControllerOption>, IMaa
     /// <summary>
     ///     Starts an app.
     /// </summary>
-    /// <param name="intent">The intent.
-    /// <para>e.g., "com.hypergryph.arknights/com.u8.sdk.U8UnityContext".</para>
+    /// <param name="intent">The backend-specific app target.
+    /// <para>For ADB, for example, "com.hypergryph.arknights/com.u8.sdk.U8UnityContext".</para>
+    /// <para>For the bundled Windows IPC Provider, pass a Windows command line.</para>
     /// </param>
     /// <returns>A start app <see cref="MaaJob"/>.</returns>
+    /// <exception cref="ArgumentException">The native controller was passed a target containing a NUL character.</exception>
     MaaJob StartApp(string intent);
 
     /// <summary>
     ///     Stops an app.
     /// </summary>
-    /// <param name="intent">The intent.
-    /// <para>e.g., "com.hypergryph.arknights".</para>
+    /// <param name="intent">The backend-specific app target.
+    /// <para>For ADB, for example, "com.hypergryph.arknights".</para>
+    /// <para>For the bundled Windows IPC Provider, pass the executable name, not the full path.</para>
     /// </param>
     /// <returns>A stop app <see cref="MaaJob"/>.</returns>
+    /// <exception cref="ArgumentException">The native controller was passed a target containing a NUL character.</exception>
     MaaJob StopApp(string intent);
 
     /// <summary>

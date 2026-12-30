@@ -188,4 +188,7 @@ public class MaaToolkit : IMaaToolkit
 
     /// <inheritdoc/>
     public IMaaPortalHelper CreatePortalHelper() => new MaaPortalHelper();
+
+    /// <inheritdoc/>
+    public IMaaWin32ChildSession StartWin32ChildSessionProvider() => new MaaWin32ChildSession();
 }

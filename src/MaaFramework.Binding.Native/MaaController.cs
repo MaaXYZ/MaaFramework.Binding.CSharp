@@ -165,14 +165,14 @@ public class MaaController : MaaCommon, IMaaController<MaaControllerHandle>, IMa
     ///     Wrapper of <see cref="MaaControllerPostStartApp"/>.
     /// </remarks>
     public MaaJob StartApp(string intent)
-        => CreateJob(MaaControllerPostStartApp(Handle, intent));
+        => CreateJob(MaaControllerPostStartApp(Handle, intent.RequireNoEmbeddedNul(nameof(intent))));
 
     /// <inheritdoc/>
     /// <remarks>
     ///     Wrapper of <see cref="MaaControllerPostStopApp"/>.
     /// </remarks>
     public MaaJob StopApp(string intent)
-        => CreateJob(MaaControllerPostStopApp(Handle, intent));
+        => CreateJob(MaaControllerPostStopApp(Handle, intent.RequireNoEmbeddedNul(nameof(intent))));
 
     /// <inheritdoc/>
     /// <remarks>

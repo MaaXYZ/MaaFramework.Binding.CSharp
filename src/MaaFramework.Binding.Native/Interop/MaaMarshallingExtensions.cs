@@ -44,6 +44,15 @@ internal static class MaaMarshallingExtensions
         return value;
     }
 
+    // An embedded NUL would silently truncate the value at the C string boundary.
+    [return: NotNullIfNotNull(nameof(value))]
+    internal static string? RequireNoEmbeddedNul(this string? value, string parameterName)
+    {
+        if (value?.Contains('\0', StringComparison.Ordinal) == true)
+            throw new ArgumentException("The value must not contain a NUL character.", parameterName);
+        return value;
+    }
+
     /// <inheritdoc cref="MaaMarshaller.ConvertToString(nint)"/>
     internal static string ToStringUtf8(this nint value)
         => MaaMarshaller.ConvertToString(value);

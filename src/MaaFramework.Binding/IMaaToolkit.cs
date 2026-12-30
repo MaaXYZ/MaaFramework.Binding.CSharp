@@ -36,6 +36,10 @@ public interface IMaaToolkit
 
     /// <summary>Creates a desktop portal screen capture session.</summary>
     IMaaPortalHelper CreatePortalHelper() => throw new NotSupportedException();
+
+    /// <summary>Starts a Windows child desktop and its bundled Controller Provider.</summary>
+    /// <remarks>Call on a worker thread because startup can wait for Windows sign-in.</remarks>
+    IMaaWin32ChildSession StartWin32ChildSessionProvider() => throw new NotSupportedException();
 }
 
 /// <summary>
@@ -137,6 +141,17 @@ public interface IMaaToolkitIosDevice
     /// <summary>Returns discovery success, the device snapshot and any JSON warnings.</summary>
     bool Find(out IReadOnlyList<IosDeviceInfo> devices, out string warnings, IosConnectionMethod connectionMethod = IosConnectionMethod.Auto,
         [StringSyntax("Json")] string optionsJson = "{}", CancellationToken cancellationToken = default);
+}
+
+/// <summary>Owns a Windows RDP child session and its Controller Provider.</summary>
+/// <remarks>
+/// Dispose the bound tasker and IPC controller before disposing the session. Disposing the session
+/// stops the Provider and disconnects the desktop without closing applications in that desktop.
+/// </remarks>
+public interface IMaaWin32ChildSession : IDisposable
+{
+    /// <summary>Gets the credential-bearing connection descriptor. Keep this value out of logs and saved settings.</summary>
+    string Connection { get; }
 }
 
 /// <summary>Owns the portal session until its PipeWire descriptor is transferred.</summary>

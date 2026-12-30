@@ -9,6 +9,64 @@ namespace MaaFramework.Binding.UnitTests;
 public class Test_Framework6
 {
     [TestMethod]
+    public void HarmonyOSControllerCanBeCreatedWithoutConnecting()
+    {
+        using var controller = new MaaHarmonyOSController("hdc", link: LinkOption.None);
+        Assert.IsFalse(controller.IsConnected);
+        _ = Assert.ThrowsExactly<MaaInteroperationException>(() =>
+            new MaaHarmonyOSController("hdc", configJson: "[]", link: LinkOption.None));
+    }
+
+    [TestMethod]
+    public void IpcControllerCanBeCreatedWithoutConnecting()
+    {
+        using var controller = new MaaIpcController("""{"endpoint":"tcp://127.0.0.1:12345","token":"test"}""", LinkOption.None);
+        Assert.IsFalse(controller.IsConnected);
+    }
+
+    [TestMethod]
+    public void IpcControllerRejectsInvalidConnectionWithoutDisclosingToken()
+    {
+        const string descriptor = """{"endpoint":"invalid","token":"fixture-token"}""";
+        var error = Assert.ThrowsExactly<MaaInteroperationException>(() => new MaaIpcController(descriptor, LinkOption.None));
+        Assert.DoesNotContain("fixture-token", error.ToString());
+    }
+
+    [TestMethod]
+    public void IpcControllerRejectsEmbeddedNulWithoutDisclosingToken()
+    {
+        const string descriptor = """{"endpoint":"tcp://127.0.0.1:12345","token":"fixture-token"}""" + "\0ignored";
+        var error = Assert.ThrowsExactly<ArgumentException>(() =>
+        {
+            using var controller = new MaaIpcController(descriptor, LinkOption.None);
+        });
+        Assert.AreEqual("connection", error.ParamName);
+        Assert.DoesNotContain("fixture-token", error.ToString());
+    }
+
+    [TestMethod]
+    public void IpcAppOperationsRejectEmbeddedNulBeforePosting()
+    {
+        using var controller = new MaaIpcController("""{"endpoint":"tcp://127.0.0.1:12345","token":"test"}""", LinkOption.None);
+        IMaaController abstraction = controller;
+        const string input = "Example.exe\0ignored";
+        var startError = Assert.ThrowsExactly<ArgumentException>(() => controller.StartApp(input));
+        var stopError = Assert.ThrowsExactly<ArgumentException>(() => abstraction.StopApp(input));
+        Assert.AreEqual("intent", startError.ParamName);
+        Assert.AreEqual("intent", stopError.ParamName);
+        Assert.IsNull(controller.LastJob);
+    }
+
+    [TestMethod]
+    public void Win32ChildSessionProviderFailsOnUnsupportedPlatform()
+    {
+        if (OperatingSystem.IsWindows())
+            Assert.Inconclusive("This test exercises the native stub on non-Windows platforms.");
+
+        _ = Assert.ThrowsExactly<MaaInteroperationException>(() => MaaToolkit.Shared.StartWin32ChildSessionProvider());
+    }
+
+    [TestMethod]
     public void LoadDetailReportsMissingPath()
     {
         using var resource = new MaaResource();
