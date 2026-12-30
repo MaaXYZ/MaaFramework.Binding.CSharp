@@ -37,7 +37,7 @@ public class MaaImageBuffer : MaaDisposableHandle<MaaImageBufferHandle>, IMaaIma
     {
         MaaImageBuffer native => TryCopyTo(native.Handle),
         null => false,
-        _ => buffer.TryGetEncodedData(out Stream? data) && TrySetEncodedData(Handle, data),
+        _ => TryGetEncodedData(out ReadOnlySpan<byte> data) && buffer.TrySetEncodedData(data),
     };
 
     /// <summary>

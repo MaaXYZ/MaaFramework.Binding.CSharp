@@ -235,6 +235,8 @@ public class Test_Buffers
         Assert.IsNotNull(
             encodedDataArray);
         Assert.IsTrue(
+            buffer.TryCopyTo(new TestImageBuffer(encodedDataArray)));
+        Assert.IsTrue(
             buffer.TrySetEncodedData(encodedDataArray));
 
         Assert.IsTrue(
@@ -315,8 +317,8 @@ public class Test_Buffers
 
         Assert.IsFalse(
             buffer.TryCopyTo(null!));
-        _ = Assert.ThrowsExactly<NotImplementedException>(() =>
-            buffer.TryCopyTo(new TestImageBuffer()));
+        Assert.IsFalse(
+            buffer.TryCopyTo(new TestImageBuffer([])));
 
         if (type == MaaTypes.Native)
         {
@@ -411,6 +413,8 @@ public class Test_Buffers
         Assert.IsTrue(
             buffer.TryCopyTo(buffer));
 
+        Assert.IsTrue(
+            buffer.TryCopyTo(new TestStringBuffer(testString)));
         Assert.AreEqual(
             testString, buffer.ToString());
         Assert.IsTrue(
@@ -458,8 +462,8 @@ public class Test_Buffers
 
         Assert.IsFalse(
             buffer.TryCopyTo(null!));
-        _ = Assert.ThrowsExactly<NotImplementedException>(() =>
-            buffer.TryCopyTo(new TestStringBuffer()));
+        Assert.IsTrue(
+            buffer.TryCopyTo(new TestStringBuffer(string.Empty)));
 
         if (type == MaaTypes.Native)
         {
@@ -1100,7 +1104,7 @@ public class Test_Buffers
     }
 }
 
-internal sealed class TestImageBuffer : IMaaImageBuffer
+internal sealed class TestImageBuffer(byte[] expected) : IMaaImageBuffer
 {
 
     public bool TryCopyTo(IMaaImageBuffer buffer) => throw new NotImplementedException();
@@ -1136,10 +1140,10 @@ internal sealed class TestImageBuffer : IMaaImageBuffer
     public bool TryGetEncodedData(out ReadOnlySpan<byte> data) => throw new NotImplementedException();
     public bool TrySetEncodedData(byte[] data) => throw new NotImplementedException();
     public bool TrySetEncodedData(Stream data) => throw new NotImplementedException();
-    public bool TrySetEncodedData(ReadOnlySpan<byte> data) => throw new NotImplementedException();
+    public bool TrySetEncodedData(ReadOnlySpan<byte> data) => data.SequenceEqual(expected);
 }
 
-internal sealed class TestStringBuffer : IMaaStringBuffer
+internal sealed class TestStringBuffer(string expected) : IMaaStringBuffer
 {
     public bool TryCopyTo(IMaaStringBuffer buffer) => throw new NotImplementedException();
     public void Dispose() => throw new NotImplementedException();
@@ -1165,7 +1169,7 @@ internal sealed class TestStringBuffer : IMaaStringBuffer
     public ulong Size => throw new NotImplementedException();
     public bool TryClear() => throw new NotImplementedException();
     public bool TryGetValue([MaybeNullWhen(false)] out string str) => throw new NotImplementedException();
-    public bool TrySetValue(string str, bool useEx = true) => throw new NotImplementedException();
+    public bool TrySetValue(string str, bool useEx = true) => str == expected;
 }
 
 internal sealed class TestRectBuffer : IMaaRectBuffer

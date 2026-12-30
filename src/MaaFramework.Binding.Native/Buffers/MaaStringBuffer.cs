@@ -32,7 +32,7 @@ public class MaaStringBuffer : MaaDisposableHandle<MaaStringBufferHandle>, IMaaS
     {
         MaaStringBuffer native => TryCopyTo(native.Handle),
         null => false,
-        _ => buffer.TryGetValue(out var str) && buffer.TrySetValue(str),
+        _ => TryGetValue(out var str) && buffer.TrySetValue(str),
     };
 
     /// <summary>
