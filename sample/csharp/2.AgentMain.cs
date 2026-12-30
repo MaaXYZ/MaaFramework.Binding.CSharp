@@ -1,6 +1,6 @@
 ﻿#!/usr/bin/dotnet run
 
-#:package Maa.Framework@5.10.0
+#:package Maa.Framework@6.0.0
 
 #nullable enable
 
